@@ -15,7 +15,7 @@ from typing import Final
 
 from eigenscribe import __version__ as _package_version
 
-from . import colors, gradients, the_scriber_experience
+from . import colors, gradients
 from .colors import (
     COLOR_PALETTE,
     GOLDEN_RATIO,
@@ -34,17 +34,21 @@ from .gradients import (
     compute_golden_ratio_stop_positions,
     multi_gradient,
 )
-from .the_scriber_experience import (
-    apply_cosmic_theme,
-    apply_theme,
-    create_eigenscribe_colormap,
-    create_plotly_base_figure,
-    get_eigenscribe_rcparams,
-    mermaid,
-    plot_eigenscribe_heatmap,
-    plots,
-    register_colormaps,
-)
+try:
+    from .the_scriber_experience import (
+        apply_cosmic_theme,
+        apply_theme,
+        create_eigenscribe_colormap,
+        create_plotly_base_figure,
+        get_eigenscribe_rcparams,
+        mermaid,
+        plot_eigenscribe_heatmap,
+        plots,
+        register_colormaps,
+    )
+    from . import the_scriber_experience
+except ModuleNotFoundError:
+    the_scriber_experience = None
 
 __version__: Final[str] = _package_version
 
