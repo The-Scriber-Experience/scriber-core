@@ -115,6 +115,10 @@ eigenscribe
 
 Alternatively, run `uv run eigenscribe` without activating the environment. Windows MSYS pipe output is configured as UTF-8 unless `PYTHONIOENCODING` is explicitly set. If you installed an editable copy into a separate environment, activate that same environment and run `uv pip install --editable .`; an `eigenscribe` executable elsewhere on `PATH` may still use its own older Click installation. The CLI warns when it detects Click older than 8.5 in an MSYS terminal. Redirected output to ordinary files is left unchanged by Windows console setup. In PyCharm, enable terminal emulation for the Run output console; other terminal emulators or IDE consoles that do not support TrueColor may show limited or no color.
 
+### Optional visualization dependencies
+
+The base install provides the CLI, color palette, gradients, and Mermaid helpers using only Click and pyfiglet. Install plotting support with `pip install 'scriber-core[viz]'` or `uv sync --extra viz`; the `full` extra also installs `ipykernel` for notebook workflows. Plot-specific commands such as `eigenscribe theme --format rcparams` require the `viz` extra and explain how to install it when it is missing.
+
 ### 🎯 Cognitive Load & ADHD Semantic Color Coding
 
 The command directory and CLI outputs implement an ergonomic visual hierarchy to eliminate reading fatigue and accelerate command scanning:

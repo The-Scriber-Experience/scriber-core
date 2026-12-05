@@ -18,7 +18,7 @@ from importlib.metadata import PackageNotFoundError, version as distribution_ver
 import os
 import re
 import sys
-from typing import Final
+from typing import Any, Final
 
 import click
 
@@ -78,7 +78,6 @@ except ImportError:
         supports_256_color,
     )
 
-from eigenscribe.frontend.the_scriber_experience.plots.theme import get_eigenscribe_rcparams
 from eigenscribe.frontend.the_scriber_experience.mermaid.theme import (
     generate_mermaid_flowchart,
     get_mermaid_init_directive,
@@ -121,6 +120,21 @@ except ImportError:
     )
     from eigenscribe.cli.smoke_tests import run_smoke_test
     from eigenscribe.cli.vt_mode import enable_vt_mode
+
+
+def _get_eigenscribe_rcparams() -> dict[str, Any]:
+    try:
+        from eigenscribe.frontend.the_scriber_experience.plots.theme import (
+            get_eigenscribe_rcparams,
+        )
+    except ModuleNotFoundError as error:
+        if error.name not in {"matplotlib", "networkx", "numpy", "scipy", "seaborn"}:
+            raise
+        raise click.ClickException(
+            f"The plotting theme requires visualization dependencies ({error.name} is missing). "
+            "Install them with `pip install 'scriber-core[viz]'`."
+        ) from error
+    return get_eigenscribe_rcparams()
 
 
 __all__: list[str] = [
@@ -526,7 +540,7 @@ def theme_cmd(theme_format: str) -> None:
         click.echo("")
         cli_rule(char="─", width=80, level="rule")
     elif fmt == "rcparams":
-        rc = get_eigenscribe_rcparams()
+        rc = _get_eigenscribe_rcparams()
         click.echo(f"# Matplotlib rcParams ({len(rc)} active keys)")
         for k, v in list(rc.items())[:20]:
             click.echo(f"{k}: {v}")
@@ -624,7 +638,7 @@ def doctor_cmd() -> None:
 
     # Check 6: Plotting rcParams Theme
     def _chk_theme():
-        rc = get_eigenscribe_rcparams()
+        rc = _get_eigenscribe_rcparams()
         assert len(rc) >= 30, "Incomplete rcParams"
 
     run_check("Matplotlib / Seaborn Theme rcParams Generator", _chk_theme)

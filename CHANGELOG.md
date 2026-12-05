@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-05
+
+### Added
+- Added `viz` and `full` optional dependency extras for plotting and notebook workflows, plus a cross-platform CI matrix with base-install import checks.
+- Added concise Markdown digests for the archived COOP engineering references.
+
+### Changed
+- Reduced required runtime dependencies to Click and pyfiglet; moved `ipykernel` into the `full` extra and made plotting imports lazy so base installs can use the palette, Mermaid helpers, and core CLI.
+- Bumped the package version to `2.1.0` and documented how to install visualization support.
+
+### Removed
+- Removed the stale Read the Docs project URL because hosted documentation is not configured.
+
 ## [2.0.2] - 2026-11-24
 
 ### Added

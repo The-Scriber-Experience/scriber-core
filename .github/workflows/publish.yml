@@ -73,7 +73,7 @@ jobs:
           enable-cache: true
 
       - name: Run the test suite
-        run: uv run --extra dev pytest tests
+        run: uv run --extra viz --extra dev pytest tests
 
   # -------------------------------------------------------------------------------------------------------
   # 2️⃣ Build the sdist + wheel once, smoke-test the wheel, and hand the artifacts to the publish jobs.

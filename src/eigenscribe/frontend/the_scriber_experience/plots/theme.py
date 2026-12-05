@@ -28,7 +28,9 @@ try:
     import seaborn as sns
 
     HAS_SEABORN = True
-except ModuleNotFoundError:
+except ModuleNotFoundError as error:
+    if error.name != "seaborn":
+        raise
     sns = None
     HAS_SEABORN = False
 
@@ -36,7 +38,9 @@ try:
     import plotly.graph_objects as go
 
     HAS_PLOTLY = True
-except ModuleNotFoundError:
+except ModuleNotFoundError as error:
+    if error.name != "plotly":
+        raise
     go = None
     HAS_PLOTLY = False
 

@@ -34,6 +34,8 @@ scriber-core (Canonical Single Source of Truth)
 
 All Python repositories across Eigenscribe Inc. and Scriber Labs must adhere to the standardized `src/` layout for import parity, test isolation, and deterministic packaging:
 
+> The tree below is a reusable template for consumer repositories, not a claim that every listed service or file is configured in `scriber-core`.
+
 ```text
 my-package/
 ├── LICENSE                             # Mandatory license (MIT)
@@ -214,6 +216,7 @@ dependencies = [
     "click>=8.0.0",
 ]
 
+# Template example only: replace or omit this URL unless the consumer project has active Read the Docs hosting.
 [project.urls]
 Homepage = "https://github.com/eigenscribe/my-package"
 Documentation = "https://my-package.readthedocs.io/en/latest/"
@@ -321,6 +324,8 @@ Any AI-generated markdown documentation files created by autonomous agents must 
 
 ## 📚 7. Documentation Architecture (Sphinx + Read the Docs + Diátaxis)
 
+> Optional setup guidance for repositories that have chosen Sphinx/Read the Docs; this repository's docs overlay states that this infrastructure is not configured here.
+
 1. **The Diátaxis Documentation Framework**:
    Organize `docs/source/` into four distinct cognitive quadrants:
    - **`tutorials/`**: Learning-oriented step-by-step onboarding walkthroughs.
@@ -334,6 +339,7 @@ Any AI-generated markdown documentation files created by autonomous agents must 
 4. **Git Housekeeping for Docs**:
    - `docs/_build/` and auto-generated API directories (`docs/source/api/_generated/`) must be listed in `.gitignore` and **never committed**.
 5. **Read the Docs Configuration (`.readthedocs.yaml`)**:
+   The following file is an illustrative configuration for a separately configured documentation project, not a live `scriber-core` endpoint.
    ```yaml
    version: 2
 
@@ -528,6 +534,7 @@ Repositories must implement automated CI pipelines with three core verification 
 3. **Documentation**: Verifies Sphinx HTML build (`cd docs && make html`).
 
 Display standard informative badges at the top of `README.md`:
+The Docs badge below is a placeholder and should only be used after the target project has configured hosted documentation.
 ```markdown
 [![Pipeline](https://github.com/eigenscribe/my-package/actions/workflows/ci.yml/badge.svg)](https://github.com/eigenscribe/my-package/actions)
 [![Coverage](https://img.shields.io/badge/coverage-85%25-brightgreen)](https://github.com/eigenscribe/my-package)

@@ -11,11 +11,14 @@ Date: November 15, 2026
 
 from __future__ import annotations
 
+from importlib import import_module
+from importlib.util import find_spec
 from typing import Final
 
 from eigenscribe import __version__ as _package_version
 
 from . import colors, gradients
+from . import the_scriber_experience
 from .colors import (
     COLOR_PALETTE,
     GOLDEN_RATIO,
@@ -34,21 +37,21 @@ from .gradients import (
     compute_golden_ratio_stop_positions,
     multi_gradient,
 )
-try:
-    from .the_scriber_experience import (
-        apply_cosmic_theme,
-        apply_theme,
-        create_eigenscribe_colormap,
-        create_plotly_base_figure,
-        get_eigenscribe_rcparams,
-        mermaid,
-        plot_eigenscribe_heatmap,
-        plots,
-        register_colormaps,
-    )
-    from . import the_scriber_experience
-except ModuleNotFoundError:
-    the_scriber_experience = None
+
+mermaid = the_scriber_experience.mermaid
+
+_PLOT_EXPORTS: Final[tuple[str, ...]] = (
+    "apply_theme",
+    "apply_cosmic_theme",
+    "get_eigenscribe_rcparams",
+    "create_eigenscribe_colormap",
+    "register_colormaps",
+    "plot_eigenscribe_heatmap",
+    "create_plotly_base_figure",
+)
+_PLOTTING_AVAILABLE: Final[bool] = all(
+    find_spec(name) is not None for name in ("matplotlib", "numpy")
+)
 
 __version__: Final[str] = _package_version
 
@@ -58,7 +61,6 @@ __all__: list[str] = [
     "colors",
     "gradients",
     "the_scriber_experience",
-    "plots",
     "mermaid",
     # Types & Core
     "RGB",
@@ -77,12 +79,22 @@ __all__: list[str] = [
     "GRADIENT_PRESETS",
     "compute_golden_ratio_stop_positions",
     "multi_gradient",
-    # Plots
-    "apply_theme",
-    "apply_cosmic_theme",
-    "get_eigenscribe_rcparams",
-    "create_eigenscribe_colormap",
-    "register_colormaps",
-    "plot_eigenscribe_heatmap",
-    "create_plotly_base_figure",
 ]
+
+if _PLOTTING_AVAILABLE:
+    __all__.extend(("plots", *_PLOT_EXPORTS))
+
+
+def __getattr__(name: str) -> object:
+    if name == "plots":
+        value = import_module(".the_scriber_experience.plots", __name__)
+    elif name in _PLOT_EXPORTS:
+        value = getattr(the_scriber_experience, name)
+    else:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    globals()[name] = value
+    return value
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(_PLOT_EXPORTS) | {"plots"})

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scriber-core"
-version = "2.0.2"
+version = "2.1.0"
 description = "Deterministic workspace baseline, styling tokens, and visualization rules for scientific and development agents."
 readme = "README.md"
 license = { text = "MIT" }
@@ -39,13 +39,7 @@ classifiers = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "numpy>=2.0.0",
-    "scipy>=1.11.0",
-    "matplotlib>=3.8.0",
-    "seaborn>=0.13.0",
-    "networkx>=3.2.0",
     "click>=8.5.0",
-    "ipykernel>=7.3.0",
     "pyfiglet>=1.0.4",
 ]
 
@@ -53,10 +47,24 @@ dependencies = [
 eigenscribe = "eigenscribe.cli.main:main"
 
 [project.optional-dependencies]
+viz = [
+    "numpy>=2.0.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "networkx>=3.2.0",
+]
+full = [
+    "numpy>=2.0.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "networkx>=3.2.0",
+    "ipykernel>=7.3.0",
+]
 dev = [
     "pytest>=8.0.0",
     "pytest-cov>=4.0.0",
-    "ipykernel>=6.0.0",
     "build>=1.0.0",
     "twine>=5.0.0",
 ]
@@ -64,7 +72,6 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/The-Scriber-Experience/scriber-core"
 Repository = "https://github.com/The-Scriber-Experience/scriber-core"
-Documentation = "https://scriber-core.readthedocs.io"
 "Bug Tracker" = "https://github.com/The-Scriber-Experience/scriber-core/issues"
 Changelog = "https://github.com/The-Scriber-Experience/scriber-core/blob/main/CHANGELOG.md"
 

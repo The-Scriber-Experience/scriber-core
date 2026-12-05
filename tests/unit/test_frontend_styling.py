@@ -24,6 +24,7 @@ from eigenscribe.frontend import (
     GOLDEN_RATIO_INVERSE,
     GRADIENT_PRESETS,
     PHI,
+    get_eigenscribe_rcparams as frontend_get_eigenscribe_rcparams,
     compute_golden_ratio_stop_positions,
     generate_golden_ratio_gradient,
     hex_to_rgb,
@@ -141,6 +142,7 @@ def test_cli_messaging() -> None:
 
 def test_plot_theme_rcparams() -> None:
     """Verify Matplotlib rcParams dictionary generation."""
+    assert frontend_get_eigenscribe_rcparams is get_eigenscribe_rcparams
     rc = get_eigenscribe_rcparams(cosmic=False)
     assert isinstance(rc, dict)
     assert "figure.facecolor" in rc

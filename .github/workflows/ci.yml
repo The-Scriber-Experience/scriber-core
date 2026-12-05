@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Sync all extras and development dependencies
+        run: uv sync --all-extras --dev --python ${{ matrix.python-version }}
+
+      - name: Run test suite with coverage
+        run: >-
+          uv run --python ${{ matrix.python-version }} --all-extras --dev
+          pytest tests/ --cov=src/eigenscribe --cov-report=term-missing
+
+      - name: Build source distribution and wheel
+        run: uv build
+
+      - name: Verify base wheel palette import without visualization packages
+        shell: pwsh
+        run: |
+          $wheel = (Get-ChildItem -Path 'dist' -Filter '*.whl' | Select-Object -First 1).FullName
+          if (-not $wheel) { throw 'uv build did not produce a wheel' }
+          uv run --python '${{ matrix.python-version }}' --isolated --no-project --with $wheel python -c "import importlib.util; import eigenscribe.frontend as frontend; assert frontend.COLOR_PALETTE['node-2']; assert all(importlib.util.find_spec(name) is None for name in ('matplotlib', 'networkx', 'numpy', 'scipy', 'seaborn')); print(frontend.COLOR_PALETTE['node-2'])"
+
+      - name: Verify base wheel CLI and Mermaid command
+        shell: pwsh
+        run: |
+          $wheel = (Get-ChildItem -Path 'dist' -Filter '*.whl' | Select-Object -First 1).FullName
+          uv run --python '${{ matrix.python-version }}' --isolated --no-project --with $wheel python -c "from click.testing import CliRunner; from eigenscribe.cli.main import cli_group; result = CliRunner().invoke(cli_group, ['mermaid', '--init']); assert result.exit_code == 0, result.output; assert '%%{init:' in result.output, result.output"
+
+      - name: Verify missing visualization dependencies give install guidance
+        shell: pwsh
+        run: |
+          $wheel = (Get-ChildItem -Path 'dist' -Filter '*.whl' | Select-Object -First 1).FullName
+          uv run --python '${{ matrix.python-version }}' --isolated --no-project --with $wheel python -c "from click.testing import CliRunner; from eigenscribe.cli.main import cli_group; result = CliRunner().invoke(cli_group, ['theme', '--format', 'rcparams']); assert result.exit_code != 0; assert 'matplotlib' in result.output and 'scriber-core[viz]' in result.output, result.output"

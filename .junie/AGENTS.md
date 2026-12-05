@@ -6,7 +6,7 @@
 
 ## 📌 Repository Identity
 
-**Distribution:** `scriber-core` (v2.0.0)
+**Distribution:** `scriber-core` (v2.1.0)
 **Purpose:** Canonical workspace baseline for Eigenscribe Inc. and Scriber Labs, providing deterministic CLI styling tools, TrueColor gradient engines, design tokens, visualization themes, and the Scriber Experience (TSE) subsystem. Distributed via Git submodules, template cloning, or installable Python packaging.
 
 **Import package:** One installable package under `src/eigenscribe/`, with `frontend` and `cli` subpackages.
@@ -32,11 +32,11 @@ All paths are relative to the project root. Agents must consult these before any
 | `house-rules` | `house-rules/python-rules.md` | Core rules for Python development: mathematical typography, modern RNG, typing, package hygiene, docstrings, and script flow. |
 | `house-rules` | `house-rules/css-rules.md` | The Scriber Experience design system: 4-layer token hierarchy, glassmorphism baseline, ADHD semantic color coding, and golden ratio spacing. |
 | `docs` | `docs/workspace-setup-guide.md` | Canonical workspace distribution, packaging, Diátaxis Sphinx docs, testing, and PyPI release guide. |
-| `docs/COOP_blog` | `docs/COOP_blog/Python packages_ the COOP gold standard · The COOP Blog.html` | Foundational CERFACS COOP software engineering standard on Python packaging, testing, and continuous integration. |
-| `docs/COOP_blog` | `docs/COOP_blog/Packaging guide · The COOP Blog.html` | Step-by-step COOP packaging, sdist/wheel distribution, and PyPI release governance guide. |
-| `docs/COOP_blog` | `docs/COOP_blog/The COOP Click Command line interfaces · The COOP Blog.html` | Click-based CLI design, thin-wrapper command architecture, context routing, and CliRunner testing. |
-| `docs/COOP_blog` | `docs/COOP_blog/The Coop Cactus branching model · The COOP Blog.html` | Single-trunk Cactus branching model, release stabilization branches, hotfixes, and annotated tag governance. |
-| `docs/COOP_blog` | `docs/COOP_blog/Using the json-SCHEMA standard for scientific applications_ · The COOP Blog.html` | JSON Schema validation, fail-fast boundary enforcement, and parameter self-documentation for scientific input decks. |
+| `docs/COOP_blog` | `docs/COOP_blog/python-packages-digest.md` | COOP packaging, versioning, testing, documentation, CI, and CLI standard; summarizes the adjacent archival HTML. |
+| `docs/COOP_blog` | `docs/COOP_blog/packaging-guide-digest.md` | Package structure, installability, distribution contents, and modern packaging adaptation; summarizes the adjacent archival HTML. |
+| `docs/COOP_blog` | `docs/COOP_blog/click-cli-digest.md` | Click entry points, lightweight imports, command construction, and CLI error/testing practices; summarizes the adjacent archival HTML. |
+| `docs/COOP_blog` | `docs/COOP_blog/cactus-branching-digest.md` | One-trunk Cactus workflow, changelog discipline, hotfixes, and release versioning; summarizes the adjacent archival HTML. |
+| `docs/COOP_blog` | `docs/COOP_blog/json-schema-digest.md` | JSON Schema validation, scientific input documentation, error reporting, completion, and structured data; summarizes the adjacent archival HTML. |
 | `src/eigenscribe/frontend` | `src/eigenscribe/frontend/gradients.py` | ANSI TrueColor multi-stop linear RGB gradient engine and color-stop presets. |
 | `src/eigenscribe/frontend` | `src/eigenscribe/frontend/colors.py` | Canonical named palette, semantic roles, and deterministic hex/RGB helpers. |
 | `boilerplates` | `../boilerplates/python/cli_boilerplate.py` | Gold standard reference script template implementing mathematical simulation, explicit type annotations, shape assertions, deterministic RNG, and smoke testing. |
@@ -44,6 +44,8 @@ All paths are relative to the project root. Agents must consult these before any
 | `boilerplates` | `boilerplates/css/tse-boilerplate.css` | TSE reference stylesheet implementing the 4-layer taxonomy, Eigenscribe design tokens, wisp-backed page background, glassmorphism components, and responsive layouts. |
 | `boilerplates` | `boilerplates/notebooks/visuals-boilerplate.ipynb` | Gold standard reference notebook template for scientific visualization, NetworkX graph topologies, dashboards, and design token / colormap palettes. |
 | `.junie/skills` | `.junie/skills/tse-visual-styling/SKILL.md` | Workspace skill for applying The Scriber Experience (TSE) visual system, Eigenscribe tokens, and reusable styling guidance. |
+
+The original COOP HTML files remain unchanged in `docs/COOP_blog/` as archival sources; consult them for full examples and provenance.
 
 ---
 
