@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-05
+
+### Changed
+- Bumped the distribution and runtime package versions to `3.0.0`.
+- Renamed `COLOR_PERNARY`, `COLOR_PERNARY_LIGHT`, and `COLOR_PERNARY_DARK` to `COLOR_QUINARY`, `COLOR_QUINARY_LIGHT`, and `COLOR_QUINARY_DARK`; renamed the `THEME_TOKENS` keys `pernary`, `pernary_light`, and `pernary_dark` to `quinary`, `quinary_light`, and `quinary_dark`.
+- Rebuilt theme colormaps directly from `COLOR_PALETTE` and `GRADIENT_PRESETS`, and renamed the unique green colormap `HEATMAP_RAMP_GREEN` to `HEATMAP_GREEN_GRADIENT`.
+- Consolidated the theme around the canonical color and gradient containers: colors and gradients are the product; the other theme layers were convenience aliases from a time when the canonical dictionaries were not trusted. This removes palette archaeology and gives future colors one lookup path.
+
+### Removed
+- Removed EIGEN and Sephirah theme exports: `EIGEN_NODES`, `EIGEN_COLORS`, `EIGEN_CYAN`, `EIGEN_SKY`, `EIGEN_BLUE`, `EIGEN_PURPLE`, `EIGEN_NODE_NAMES`, `SEPHIRAH_NODES`, `SEPHIRAH_NODE_COLORS`, `SEPHIRAH_LABEL_COLORS`, `SEPHIRAH_NAMES`, `SEPHIRAH_CYCLE`, `COLOR_TEXT_SEPHIRAH`, `COLOR_SEPHIRAH_CYAN`, `COLOR_SEPHIRAH_BG`, `COLOR_SEPHIRAH_GLOW`, and `COLOR_SEPHIRAH_BORDER`.
+- Removed gradient aliases `GRADIENT_0_CYANS`, `GRADIENT_1_CYAN_SKY`, `GRADIENT_2_CYAN_BLUE`, `GRADIENT_3_TEAL_BLUE`, `GRADIENT_4_CYAN_PURPLE`, `GRADIENT_5_CYAN_DEEP_PURPLE`, `GRADIENT_6_CYAN_PINK`, `GRADIENT_7_FULL_FLOW`, `GRADIENT_8_SYNTHWAVE`, `GRADIENT_8_SYNTHWAVE_REV`, and `EIGENSCRIBE_GRADIENTS`.
+- Removed ramp and palette lists `RAMP_GREEN`, `RAMP_BLUE`, `RAMP_PURPLE`, `RAMP_MAGENTA`, `RAMP_DEEP_PURPLE`, `RAMP_DEEP_VIOLET`, `RAMP_SKY_BLUE`, `PALETTE_PINK_AMBER`, `PALETTE_NEON_GREEN`, `PALETTE_CYAN_BLUE`, `PALETTE_BLUE_VIOLET`, and `PALETTE_INDIGO_MAGENTA`; generated maps `PALETTE_PINK_AMBER_MAP`, `PALETTE_NEON_GREEN_MAP`, `PALETTE_CYAN_BLUE_MAP`, `PALETTE_BLUE_VIOLET_MAP`, `PALETTE_INDIGO_MAGENTA_MAP`, `RAMP_GREEN_MAP`, `RAMP_BLUE_MAP`, `RAMP_PURPLE_MAP`, and `RAMP_MAGENTA_MAP`; and `COMPARISON_PALETTES`.
+- Removed `STYLE_1_PALETTE`, `STYLE_3_PALETTE`, `STYLE_4_PALETTE`, `NETWORKX_GRAPHS_PALETTE`, and `FOUR_COLOR_ACCENT`.
+- Removed the heatmap aliases `HEATMAP_COSMIC_SEPHIRAH`, `HEATMAP_SEPHIRAH_SPECTRUM`, `HEATMAP_RAMP_BLUE`, `HEATMAP_RAMP_PURPLE`, and `HEATMAP_RAMP_MAGENTA`; renamed `HEATMAP_RAMP_GREEN` to `HEATMAP_GREEN_GRADIENT`. Removed the colormap keys `cosmic_sephirah`, `sephirah_spectrum`, `ramp_green`, `ramp_blue`, `ramp_purple`, and `ramp_magenta` (the green gradient is now `green_gradient`).
+- Removed redundant `THEME_TOKENS` keys `math`, `text_sephirah`, `sephirah_cyan`, `sephirah_bg`, `sephirah_glow`, `sephirah_border`, `sephirah_keter`, `sephirah_chokhmah`, `sephirah_binah`, `sephirah_chesed`, `sephirah_gevurah`, `sephirah_tiferet`, `sephirah_netzach`, `sephirah_hod`, `sephirah_yesod`, `sephirah_malkuth`, `eigen_cyan`, `eigen_sky`, `eigen_blue`, `eigen_purple`, `eigen_node_0`, `eigen_node_1`, `eigen_node_2`, `eigen_node_3`, `eigen_node_4`, `eigen_node_5`, `eigen_node_6`, `eigen_node_7`, `eigen_node_8`, `eigen_node_9`, `cyan_pure`, `blue_vibrant`, `blue_azure`, `blue_sky_light`, `purple_soft`, `indigo_accent`, `violet_deep`, `pink_hot`, `orange_bright`, `orange_coral`, `amber_warm`, `accent_green`, `accent_blue`, `accent_magenta`, and `accent_amber`.
+- Removed legacy CLI color aliases `eigen_sephirah_cyan`, `sephirah_keter`, `sephirah_chokhmah`, `sephirah_binah`, `sephirah_chesed`, `sephirah_gevurah`, `sephirah_tiferet`, `sephirah_netzach`, `sephirah_hod`, `sephirah_yesod`, and `sephirah_malkuth` from the ANSI palette and token lookup.
+
 ## [2.1.0] - 2026-12-05
 
 ### Added

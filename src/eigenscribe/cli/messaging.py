@@ -89,7 +89,6 @@ EIGENSCRIBE_PALETTE: Final[dict[str, int]] = {
     "eigen_cyan_light": 81,  # Light cyan accent
     "eigen_cyan_pure": 51,  # Pure cyan
     "eigen_luminous_cyan": 123,  # Luminous ice-cyan
-    "eigen_sephirah_cyan": 123,  # Legacy alias
     "eigen_sky": 39,  # EIGEN Sky Blue
     # --- Vibrant 10-Node Spectrum ---
     "eigen_node_0": 230,  # 0. Crown / White-Gold
@@ -102,17 +101,6 @@ EIGENSCRIBE_PALETTE: Final[dict[str, int]] = {
     "eigen_node_7": 93,  # 7. Deep Violet
     "eigen_node_8": 205,  # 8. Vibrant Neon Pink
     "eigen_node_9": 40,  # 9. Vivid Emerald Green
-    # Legacy node aliases
-    "sephirah_keter": 230,
-    "sephirah_chokhmah": 51,
-    "sephirah_binah": 45,
-    "sephirah_chesed": 39,
-    "sephirah_gevurah": 27,
-    "sephirah_tiferet": 220,
-    "sephirah_netzach": 129,
-    "sephirah_hod": 93,
-    "sephirah_yesod": 205,
-    "sephirah_malkuth": 40,
     # --- 4-Color Vibrant Accent Set ---
     "eigen_accent_green": 83,  # Bright lime-green
     "eigen_accent_blue": 33,  # Cobalt accent blue
@@ -170,7 +158,6 @@ _EIGENSCRIBE_COLOR_TOKENS: Final[dict[str, str]] = {
     "eigen_cyan_light": "ice_blue",
     "eigen_cyan_pure": "electric_cyan",
     "eigen_luminous_cyan": "ice_blue",
-    "eigen_sephirah_cyan": "node-2",
     "eigen_sky": "node-3",
     "eigen_node_0": "node-0",
     "eigen_node_1": "node-1",
@@ -182,16 +169,6 @@ _EIGENSCRIBE_COLOR_TOKENS: Final[dict[str, str]] = {
     "eigen_node_7": "node-7",
     "eigen_node_8": "node-8",
     "eigen_node_9": "node-9",
-    "sephirah_keter": "node-0",
-    "sephirah_chokhmah": "node-1",
-    "sephirah_binah": "node-2",
-    "sephirah_chesed": "node-3",
-    "sephirah_gevurah": "node-4",
-    "sephirah_tiferet": "node-5",
-    "sephirah_netzach": "node-6",
-    "sephirah_hod": "node-7",
-    "sephirah_yesod": "node-8",
-    "sephirah_malkuth": "node-9",
     "eigen_accent_green": "bright_green",
     "eigen_accent_blue": "cornflower",
     "eigen_accent_magenta": "bright_magenta",

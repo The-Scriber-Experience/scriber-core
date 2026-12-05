@@ -31,7 +31,7 @@ Following the Eigenscribe architectural standard (*"What exists → what you're 
      - **Secondary Purple / Violet (`#7952f5` / `#9b7dff`):** Structural markers, navigation layers, functions, and subsections.
      - **Tertiary Neon Green (`#22f792` / `#38b000`):** Success metrics, verified states, STEM/tech indicators, and math constants.
      - **Quaternary Amber / Coral Orange (`#f78166` / `#ff783d`):** Warnings, dynamic parameters, auxiliary data, and high-attention highlights.
-     - **Pernary Vibrant Pink / Magenta (`#ec4899` / `#ff40a1`):** Special modes, accents, and producer overrides.
+     - **Quinary Vibrant Pink / Magenta (`#ec4899` / `#ff40a1`):** Special modes, accents, and producer overrides.
 3. **Golden Ratio Scaling ($\phi \approx 1.618$):**
    - Applied for typography scale steps, component proportions, and transition intervals (e.g., `61.8%` gradient stops, `1.618rem` rhythmic spacing) when it reinforces visual balance without sacrificing readability or mobile responsiveness.
 4. **The Scriber Glassmorphism Baseline & Cosmic Void Palette:**

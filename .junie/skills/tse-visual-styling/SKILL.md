@@ -54,7 +54,7 @@ matrix = rng.uniform(0, 1, size=(10, 10))
 fig_heat, ax_heat = plt.subplots(figsize=(6, 5))
 plot_eigenscribe_heatmap(
     matrix,
-    style="cosmic_sephirah",
+    style="cosmic_spectrum",
     ax=ax_heat,
     title="TSE Coherence Matrix",
     cbar_label="Intensity",
@@ -62,7 +62,7 @@ plot_eigenscribe_heatmap(
 plt.show()
 ```
 
-`plot_eigenscribe_heatmap()` expects a two-dimensional array. Supported named styles include `cosmic_cyan`, `cosmic_sephirah`, `cosmic_spectrum`, and `cosmic_void_to_cyan`; registered Eigenscribe colormaps can also be used.
+`plot_eigenscribe_heatmap()` expects a two-dimensional array. Supported named styles include `cosmic_cyan`, `cosmic_spectrum`, and `cosmic_void_to_cyan`; registered Eigenscribe colormaps can also be used.
 
 For Plotly, use the built-in dark-theme figure factory. Plotly is optional and must be installed separately to call this helper.
 

@@ -6,7 +6,7 @@
 
 ## 📌 Repository Identity
 
-**Distribution:** `scriber-core` (v2.1.0)
+**Distribution:** `scriber-core` (v3.0.0)
 **Purpose:** Canonical workspace baseline for Eigenscribe Inc. and Scriber Labs, providing deterministic CLI styling tools, TrueColor gradient engines, design tokens, visualization themes, and the Scriber Experience (TSE) subsystem. Distributed via Git submodules, template cloning, or installable Python packaging.
 
 **Import package:** One installable package under `src/eigenscribe/`, with `frontend` and `cli` subpackages.
@@ -59,6 +59,7 @@ The original COOP HTML files remain unchanged in `docs/COOP_blog/` as archival s
 
 ### Color Palette Constraint
 - **Single source of truth:** `COLOR_PALETTE` in `src/eigenscribe/frontend/colors.py` is the canonical mapping of authored token names to colors and the lookup for downstream consumers.
+- All theme palettes and colormaps must derive directly from `COLOR_PALETTE` / `GRADIENT_PRESETS`. Do not create new top-level palette containers, alias dicts, or naming-regime shims.
 - All color variables must reference valid key names from `COLOR_PALETTE` or be defined as canonical 6-digit hex (`#rrggbb`).
 - Never hardcode raw or inconsistent RGB values in downstream modules without a canonical hex reference.
 - Use `hex_to_rgb()` from `src/eigenscribe/frontend/colors.py` for deterministic hex-to-RGB conversion for ANSI escapes.

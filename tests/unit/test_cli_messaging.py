@@ -156,21 +156,7 @@ def test_palette_and_style_map_integrity() -> None:
         assert key in EIGENSCRIBE_PALETTE
         assert isinstance(EIGENSCRIBE_PALETTE[key], int)
 
-    # Sephirah legacy node aliases
-    sephirah_keys = [
-        "sephirah_keter",
-        "sephirah_chokhmah",
-        "sephirah_binah",
-        "sephirah_chesed",
-        "sephirah_gevurah",
-        "sephirah_tiferet",
-        "sephirah_netzach",
-        "sephirah_hod",
-        "sephirah_yesod",
-        "sephirah_malkuth",
-    ]
-    for key in sephirah_keys:
-        assert key in EIGENSCRIBE_PALETTE
+    assert not any("sephirah_" in key for key in EIGENSCRIBE_PALETTE)
 
     # 4-Color Vibrant Accent Set
     assert EIGENSCRIBE_PALETTE["eigen_accent_green"] == 83

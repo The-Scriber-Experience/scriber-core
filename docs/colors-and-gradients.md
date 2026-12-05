@@ -6,7 +6,7 @@ This document establishes the canonical reference catalog for all color tokens, 
 
 ## 📋 1. Single Source of Truth (`COLOR_PALETTE`)
 
-All primitive color tokens in `scriber-core` are defined in `src/eigenscribe/frontend/colors.py` as 6-digit hex values (`#rrggbb`). Downstream modules, CLI tools, plotting themes, and stylesheets must import and reference these token names rather than introducing raw, uncoordinated RGB/hex literals.
+All primitive color tokens in `scriber-core` are defined in `src/eigenscribe/frontend/colors.py` as 6-digit hex values (`#rrggbb`). Downstream modules, CLI tools, plotting themes, and stylesheets must import and reference these token names rather than introducing raw, uncoordinated RGB/hex literals. Theme palettes and colormaps must derive directly from `COLOR_PALETTE` or `GRADIENT_PRESETS`; do not create intermediate palette containers, alias dictionaries, or naming-regime shims.
 
 ### 🎨 Complete Primitive Palette Table (119 tokens)
 

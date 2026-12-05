@@ -76,7 +76,6 @@ COLOR_TEXT_BRIGHT: Final[str] = COLOR_PALETTE["ghost_white"]
 COLOR_TEXT_MUTED: Final[str] = COLOR_PALETTE["text_muted"]
 COLOR_TEXT_SUBTLE: Final[str] = COLOR_PALETTE["text_subtle"]
 COLOR_TEXT_ACCENT: Final[str] = COLOR_PALETTE["ice_cyan"]
-COLOR_TEXT_SEPHIRAH: Final[str] = COLOR_PALETTE["ice_cyan"]
 
 # Glassmorphic Overlays & Luminous Accents
 COLOR_LUMINOUS_CYAN: Final[str] = COLOR_PALETTE["ice_cyan"]
@@ -112,66 +111,9 @@ COLOR_ACCENT_BLUE: Final[str] = COLOR_PALETTE["accent_blue"]
 COLOR_ACCENT_MAGENTA: Final[str] = COLOR_PALETTE["accent_magenta"]
 COLOR_ACCENT_AMBER: Final[str] = COLOR_PALETTE["accent_amber"]
 
-# Backwards compatibility aliases
-COLOR_SEPHIRAH_CYAN: Final[str] = COLOR_LUMINOUS_CYAN
-COLOR_SEPHIRAH_BG: Final[str] = COLOR_COSMIC_BG
-COLOR_SEPHIRAH_GLOW: Final[str] = COLOR_COSMIC_GLOW
-COLOR_SEPHIRAH_BORDER: Final[str] = COLOR_COSMIC_BORDER
-
 COLOR_BORDER: Final[str] = COLOR_PALETTE["border_gray"]
 COLOR_GRID: Final[str] = COLOR_PALETTE["grid_gray"]
 COLOR_MATH: Final[str] = COLOR_PALETTE["cyan_green"]
-
-# --- Canonical EIGEN Spectrum ---
-EIGEN_CYAN: Final[str] = COLOR_PALETTE["node-2"]
-EIGEN_SKY: Final[str] = COLOR_PALETTE["node-3"]
-EIGEN_BLUE: Final[str] = COLOR_PALETTE["sky_blue"]
-EIGEN_PURPLE: Final[str] = COLOR_PALETTE["node-6"]
-
-EIGEN_COLORS: Final[dict[str, str]] = {
-    "cyan": EIGEN_CYAN,
-    "sky": EIGEN_SKY,
-    "blue": EIGEN_BLUE,
-    "purple": EIGEN_PURPLE,
-}
-
-# --- Vibrant 10-Node Spectrum ---
-EIGEN_NODES: Final[dict[str, str]] = {
-    f"node_{node}": COLOR_PALETTE[f"node-{node}"] for node in range(10)
-}
-
-EIGEN_NODE_NAMES: Final[list[str]] = [
-    "0️⃣ Keter",
-    "1️⃣ Chokhmah",
-    "2️⃣ Binah",
-    "3️⃣ Chesed",
-    "4️⃣ Gevurah",
-    "5️⃣ Tiferet",
-    "6️⃣ Netzach",
-    "7️⃣ Hod",
-    "8️⃣ Yesod",
-    "9️⃣ Malkuth",
-]
-
-# Legacy / Alternative aliases
-SEPHIRAH_NODES: Final[dict[str, str]] = {
-    "keter": EIGEN_NODES["node_0"],
-    "chokhmah": EIGEN_NODES["node_1"],
-    "binah": EIGEN_NODES["node_2"],
-    "chesed": EIGEN_NODES["node_3"],
-    "gevurah": EIGEN_NODES["node_4"],
-    "tiferet": EIGEN_NODES["node_5"],
-    "netzach": EIGEN_NODES["node_6"],
-    "hod": EIGEN_NODES["node_7"],
-    "yesod": EIGEN_NODES["node_8"],
-    "malkuth": EIGEN_NODES["node_9"],
-}
-SEPHIRAH_NODE_COLORS: Final[list[str]] = list(EIGEN_NODES.values())
-SEPHIRAH_LABEL_COLORS: Final[list[str]] = [
-    COLOR_PALETTE["sky_cyan"] if node == 5 else color
-    for node, color in enumerate(SEPHIRAH_NODE_COLORS)
-]
-SEPHIRAH_NAMES: Final[list[str]] = EIGEN_NODE_NAMES
 
 # --- High-Contrast Semantic Palette ---
 COLOR_PRIMARY_LIGHT: Final[str] = COLOR_PALETTE["node-2"]
@@ -190,9 +132,9 @@ COLOR_QUATERNARY_LIGHT: Final[str] = COLOR_PALETTE["node-5"]
 COLOR_QUATERNARY: Final[str] = COLOR_PALETTE["orange_soft"]
 COLOR_QUATERNARY_DARK: Final[str] = COLOR_PALETTE["coral_orange"]
 
-COLOR_PERNARY_LIGHT: Final[str] = COLOR_PALETTE["pale_orchid_pink"]
-COLOR_PERNARY: Final[str] = COLOR_PALETTE["vivid_pink"]
-COLOR_PERNARY_DARK: Final[str] = COLOR_PALETTE["dark_berry"]
+COLOR_QUINARY_LIGHT: Final[str] = COLOR_PALETTE["pale_orchid_pink"]
+COLOR_QUINARY: Final[str] = COLOR_PALETTE["vivid_pink"]
+COLOR_QUINARY_DARK: Final[str] = COLOR_PALETTE["dark_berry"]
 
 # Full token map
 THEME_TOKENS: Final[dict[str, str]] = {
@@ -213,38 +155,8 @@ THEME_TOKENS: Final[dict[str, str]] = {
     "cosmic_bg": COLOR_COSMIC_BG,
     "cosmic_glow": COLOR_COSMIC_GLOW,
     "cosmic_border": COLOR_COSMIC_BORDER,
-    "text_sephirah": COLOR_TEXT_SEPHIRAH,
-    "sephirah_cyan": COLOR_SEPHIRAH_CYAN,
-    "sephirah_bg": COLOR_SEPHIRAH_BG,
-    "sephirah_glow": COLOR_SEPHIRAH_GLOW,
-    "sephirah_border": COLOR_SEPHIRAH_BORDER,
     "tooltip_bg": COLOR_TOOLTIP_BG,
     "tooltip_border": COLOR_TOOLTIP_BORDER,
-    "math": COLOR_MATH,
-    "eigen_cyan": EIGEN_CYAN,
-    "eigen_sky": EIGEN_SKY,
-    "eigen_blue": EIGEN_BLUE,
-    "eigen_purple": EIGEN_PURPLE,
-    "eigen_node_0": EIGEN_NODES["node_0"],
-    "eigen_node_1": EIGEN_NODES["node_1"],
-    "eigen_node_2": EIGEN_NODES["node_2"],
-    "eigen_node_3": EIGEN_NODES["node_3"],
-    "eigen_node_4": EIGEN_NODES["node_4"],
-    "eigen_node_5": EIGEN_NODES["node_5"],
-    "eigen_node_6": EIGEN_NODES["node_6"],
-    "eigen_node_7": EIGEN_NODES["node_7"],
-    "eigen_node_8": EIGEN_NODES["node_8"],
-    "eigen_node_9": EIGEN_NODES["node_9"],
-    "sephirah_keter": SEPHIRAH_NODES["keter"],
-    "sephirah_chokhmah": SEPHIRAH_NODES["chokhmah"],
-    "sephirah_binah": SEPHIRAH_NODES["binah"],
-    "sephirah_chesed": SEPHIRAH_NODES["chesed"],
-    "sephirah_gevurah": SEPHIRAH_NODES["gevurah"],
-    "sephirah_tiferet": SEPHIRAH_NODES["tiferet"],
-    "sephirah_netzach": SEPHIRAH_NODES["netzach"],
-    "sephirah_hod": SEPHIRAH_NODES["hod"],
-    "sephirah_yesod": SEPHIRAH_NODES["yesod"],
-    "sephirah_malkuth": SEPHIRAH_NODES["malkuth"],
     "primary_light": COLOR_PRIMARY_LIGHT,
     "primary": COLOR_PRIMARY,
     "primary_dark": COLOR_PRIMARY_DARK,
@@ -257,24 +169,9 @@ THEME_TOKENS: Final[dict[str, str]] = {
     "quaternary_light": COLOR_QUATERNARY_LIGHT,
     "quaternary": COLOR_QUATERNARY,
     "quaternary_dark": COLOR_QUATERNARY_DARK,
-    "pernary_light": COLOR_PERNARY_LIGHT,
-    "pernary": COLOR_PERNARY,
-    "pernary_dark": COLOR_PERNARY_DARK,
-    "cyan_pure": COLOR_CYAN_PURE,
-    "blue_vibrant": COLOR_BLUE_VIBRANT,
-    "blue_azure": COLOR_BLUE_AZURE,
-    "blue_sky_light": COLOR_BLUE_SKY_LIGHT,
-    "purple_soft": COLOR_PURPLE_SOFT,
-    "indigo_accent": COLOR_INDIGO_ACCENT,
-    "violet_deep": COLOR_VIOLET_DEEP,
-    "pink_hot": COLOR_PINK_HOT,
-    "orange_bright": COLOR_ORANGE_BRIGHT,
-    "orange_coral": COLOR_ORANGE_CORAL,
-    "amber_warm": COLOR_AMBER_WARM,
-    "accent_green": COLOR_ACCENT_GREEN,
-    "accent_blue": COLOR_ACCENT_BLUE,
-    "accent_magenta": COLOR_ACCENT_MAGENTA,
-    "accent_amber": COLOR_ACCENT_AMBER,
+    "quinary_light": COLOR_QUINARY_LIGHT,
+    "quinary": COLOR_QUINARY,
+    "quinary_dark": COLOR_QUINARY_DARK,
     "glass_indigo": COLOR_GLASS_INDIGO,
     "glass_purple": COLOR_GLASS_PURPLE,
     "glass_violet": COLOR_GLASS_VIOLET,
@@ -284,56 +181,9 @@ THEME_TOKENS: Final[dict[str, str]] = {
     "glass_sky": COLOR_GLASS_SKY,
 }
 
-# --- Multi-Stop Gradient Sequences ---
-GRADIENT_0_CYANS: Final[list[str]] = list(GRADIENT_PRESETS["tse-gradient-2"])
-GRADIENT_1_CYAN_SKY: Final[list[str]] = list(GRADIENT_PRESETS["eigenscribe"])
-GRADIENT_2_CYAN_BLUE: Final[list[str]] = list(GRADIENT_PRESETS["blue_gradient"])
-GRADIENT_3_TEAL_BLUE: Final[list[str]] = list(GRADIENT_PRESETS["forest"])
-GRADIENT_4_CYAN_PURPLE: Final[list[str]] = list(GRADIENT_PRESETS["electric"])
-GRADIENT_5_CYAN_DEEP_PURPLE: Final[list[str]] = list(GRADIENT_PRESETS["purple_gradient"])
-GRADIENT_6_CYAN_PINK: Final[list[str]] = list(GRADIENT_PRESETS["midnight"])
-GRADIENT_7_FULL_FLOW: Final[list[str]] = list(GRADIENT_PRESETS["sunset"])
-GRADIENT_8_SYNTHWAVE: Final[list[str]] = list(GRADIENT_PRESETS["cyberpunk"])
-GRADIENT_8_SYNTHWAVE_REV: Final[list[str]] = list(reversed(GRADIENT_PRESETS["cyberpunk"]))
-
-EIGENSCRIBE_GRADIENTS: Final[dict[str, list[str]]] = {
-    "gradient_0": GRADIENT_0_CYANS,
-    "gradient_1": GRADIENT_1_CYAN_SKY,
-    "gradient_2": GRADIENT_2_CYAN_BLUE,
-    "gradient_3": GRADIENT_3_TEAL_BLUE,
-    "gradient_4": GRADIENT_4_CYAN_PURPLE,
-    "gradient_5": GRADIENT_5_CYAN_DEEP_PURPLE,
-    "gradient_6": GRADIENT_6_CYAN_PINK,
-    "gradient_7": GRADIENT_7_FULL_FLOW,
-    "gradient_8": GRADIENT_8_SYNTHWAVE,
-    "gradient_8_rev": GRADIENT_8_SYNTHWAVE_REV,
-}
-
-FOUR_COLOR_ACCENT: Final[list[str]] = [
-    COLOR_PALETTE["accent_green"],
-    COLOR_PALETTE["accent_blue"],
-    COLOR_PALETTE["accent_magenta"],
-    COLOR_PALETTE["accent_amber"],
-]
-
-RAMP_GREEN: Final[list[str]] = list(GRADIENT_PRESETS["green_gradient"])
-RAMP_BLUE: Final[list[str]] = list(GRADIENT_PRESETS["blue_gradient"])
-RAMP_PURPLE: Final[list[str]] = list(GRADIENT_PRESETS["purple_gradient"])
-RAMP_MAGENTA: Final[list[str]] = list(GRADIENT_PRESETS["sunset"])
-
-PALETTE_PINK_AMBER: Final[list[str]] = list(GRADIENT_PRESETS["sunset"])
-PALETTE_NEON_GREEN: Final[list[str]] = list(GRADIENT_PRESETS["green_gradient"])
-PALETTE_CYAN_BLUE: Final[list[str]] = list(GRADIENT_PRESETS["blue_gradient"])
-PALETTE_BLUE_VIOLET: Final[list[str]] = list(GRADIENT_PRESETS["purple_gradient"])
-PALETTE_INDIGO_MAGENTA: Final[list[str]] = list(GRADIENT_PRESETS["cyberpunk"])
-
-RAMP_DEEP_PURPLE: Final[list[str]] = list(GRADIENT_PRESETS["purple_gradient"])
-RAMP_DEEP_VIOLET: Final[list[str]] = list(GRADIENT_PRESETS["purple_gradient"])
-RAMP_SKY_BLUE: Final[list[str]] = list(GRADIENT_PRESETS["blue_gradient"])
-
 HIGH_CONTRAST_CYCLE: Final[list[str]] = [
     COLOR_PRIMARY_LIGHT,
-    COLOR_PERNARY,
+    COLOR_QUINARY,
     COLOR_TERTIARY_LIGHT,
     COLOR_QUATERNARY,
     COLOR_SECONDARY,
@@ -341,79 +191,6 @@ HIGH_CONTRAST_CYCLE: Final[list[str]] = [
     COLOR_PRIMARY,
     COLOR_MATH,
 ]
-
-SEPHIRAH_CYCLE: Final[list[str]] = SEPHIRAH_NODE_COLORS
-
-STYLE_1_PALETTE: Final[dict[str, str]] = {
-    "primary": COLOR_PRIMARY_LIGHT,
-    "secondary": COLOR_SECONDARY,
-    "accent": COLOR_PALETTE["soft_rose"],
-}
-
-NETWORKX_GRAPHS_PALETTE: Final[dict[str, str]] = {
-    "complete": COLOR_PRIMARY_LIGHT,
-    "ring": COLOR_SECONDARY,
-    "small_world": COLOR_PRIMARY,
-    "erdos_renyi": COLOR_QUATERNARY,
-}
-
-STYLE_3_PALETTE: Final[dict[str, str]] = {
-    "metric_primary": COLOR_PRIMARY_LIGHT,
-    "metric_secondary": COLOR_PALETTE["green_jade"],
-    "metric_tertiary": COLOR_PALETTE["apricot"],
-    "metric_quaternary": COLOR_PALETTE["bright_purple"],
-}
-
-STYLE_4_PALETTE: Final[dict[str, str]] = {
-    "accent_green": COLOR_ACCENT_GREEN,
-    "accent_blue": COLOR_ACCENT_BLUE,
-    "accent_magenta": COLOR_ACCENT_MAGENTA,
-    "accent_amber": COLOR_ACCENT_AMBER,
-}
-
-PALETTE_PINK_AMBER_MAP: Final[dict[str, str]] = {
-    f"p_{i}": c for i, c in enumerate(PALETTE_PINK_AMBER)
-}
-PALETTE_NEON_GREEN_MAP: Final[dict[str, str]] = {
-    f"g_{i}": c for i, c in enumerate(PALETTE_NEON_GREEN)
-}
-PALETTE_CYAN_BLUE_MAP: Final[dict[str, str]] = {
-    f"c_{i}": c for i, c in enumerate(PALETTE_CYAN_BLUE)
-}
-PALETTE_BLUE_VIOLET_MAP: Final[dict[str, str]] = {
-    f"b_{i}": c for i, c in enumerate(PALETTE_BLUE_VIOLET)
-}
-PALETTE_INDIGO_MAGENTA_MAP: Final[dict[str, str]] = {
-    f"m_{i}": c for i, c in enumerate(PALETTE_INDIGO_MAGENTA)
-}
-
-RAMP_GREEN_MAP: Final[dict[str, str]] = {f"g_{i}": c for i, c in enumerate(RAMP_GREEN)}
-RAMP_BLUE_MAP: Final[dict[str, str]] = {f"b_{i}": c for i, c in enumerate(RAMP_BLUE)}
-RAMP_PURPLE_MAP: Final[dict[str, str]] = {
-    f"p_{i}": c for i, c in enumerate(RAMP_PURPLE)
-}
-RAMP_MAGENTA_MAP: Final[dict[str, str]] = {
-    f"m_{i}": c for i, c in enumerate(RAMP_MAGENTA)
-}
-
-COMPARISON_PALETTES: Final[dict[str, dict[str, str]]] = {
-    "eigen": EIGEN_COLORS,
-    "eigen_nodes": EIGEN_NODES,
-    "sephirah_nodes": SEPHIRAH_NODES,
-    "style_1": STYLE_1_PALETTE,
-    "networkx_graphs": NETWORKX_GRAPHS_PALETTE,
-    "style_3": STYLE_3_PALETTE,
-    "style_4_accents": STYLE_4_PALETTE,
-    "pink_amber": PALETTE_PINK_AMBER_MAP,
-    "neon_green": PALETTE_NEON_GREEN_MAP,
-    "cyan_blue": PALETTE_CYAN_BLUE_MAP,
-    "blue_violet": PALETTE_BLUE_VIOLET_MAP,
-    "indigo_magenta": PALETTE_INDIGO_MAGENTA_MAP,
-    "ramp_green": RAMP_GREEN_MAP,
-    "ramp_blue": RAMP_BLUE_MAP,
-    "ramp_purple": RAMP_PURPLE_MAP,
-    "ramp_magenta": RAMP_MAGENTA_MAP,
-}
 
 
 # -----------------------------------------------------------------------------------------------------------
@@ -448,7 +225,7 @@ def create_eigenscribe_colormap(
 # Heatmap style 1: Pink-to-Blue Gradient
 HEATMAP_PINK_TO_BLUE: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
     "eigenscribe_pink_to_blue",
-    [COLOR_PERNARY, COLOR_SECONDARY_LIGHT, COLOR_PRIMARY, COLOR_PRIMARY_LIGHT],
+    [COLOR_QUINARY, COLOR_SECONDARY_LIGHT, COLOR_PRIMARY, COLOR_PRIMARY_LIGHT],
 )
 
 # Heatmap style 2: Light Blue-to-Dark Blue Gradient
@@ -494,8 +271,6 @@ HEATMAP_COSMIC_CYAN: Final[LinearSegmentedColormap] = create_eigenscribe_colorma
     ],
 )
 
-HEATMAP_COSMIC_SEPHIRAH: Final[LinearSegmentedColormap] = HEATMAP_COSMIC_CYAN
-
 # Heatmap style 6: Cosmic Void to Electric Cyan
 HEATMAP_COSMIC_VOID_TO_CYAN: Final[LinearSegmentedColormap] = (
     create_eigenscribe_colormap(
@@ -507,61 +282,45 @@ HEATMAP_COSMIC_VOID_TO_CYAN: Final[LinearSegmentedColormap] = (
 # Heatmap style 7: Vibrant 10-Node Cosmic Spectrum
 HEATMAP_COSMIC_SPECTRUM: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
     "eigenscribe_cosmic_spectrum",
-    [
-        EIGEN_NODES["node_9"],
-        EIGEN_NODES["node_8"],
-        EIGEN_NODES["node_7"],
-        EIGEN_NODES["node_6"],
-        EIGEN_NODES["node_5"],
-        EIGEN_NODES["node_4"],
-        EIGEN_NODES["node_3"],
-        EIGEN_NODES["node_2"],
-        EIGEN_NODES["node_1"],
-        EIGEN_NODES["node_0"],
-    ],
+    [COLOR_PALETTE[f"node-{node}"] for node in reversed(range(10))],
 )
-
-HEATMAP_SEPHIRAH_SPECTRUM: Final[LinearSegmentedColormap] = HEATMAP_COSMIC_SPECTRUM
 
 # Signature Gradients Colormaps
 HEATMAP_GRADIENT_0: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_gradient_0", GRADIENT_0_CYANS
+    "eigenscribe_gradient_0", GRADIENT_PRESETS["tse-gradient-2"]
 )
 HEATMAP_GRADIENT_1: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_gradient_1", GRADIENT_1_CYAN_SKY
+    "eigenscribe_gradient_1", GRADIENT_PRESETS["eigenscribe"]
 )
 HEATMAP_GRADIENT_2: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_gradient_2", GRADIENT_2_CYAN_BLUE
+    "eigenscribe_gradient_2", GRADIENT_PRESETS["blue_gradient"]
 )
 HEATMAP_GRADIENT_3: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_gradient_3", GRADIENT_3_TEAL_BLUE
+    "eigenscribe_gradient_3", GRADIENT_PRESETS["forest"]
 )
 HEATMAP_GRADIENT_4: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_gradient_4", GRADIENT_4_CYAN_PURPLE
+    "eigenscribe_gradient_4", GRADIENT_PRESETS["electric"]
 )
 HEATMAP_GRADIENT_5: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_gradient_5", GRADIENT_5_CYAN_DEEP_PURPLE
+    "eigenscribe_gradient_5", GRADIENT_PRESETS["purple_gradient"]
 )
 HEATMAP_GRADIENT_6: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_gradient_6", GRADIENT_6_CYAN_PINK
+    "eigenscribe_gradient_6", GRADIENT_PRESETS["midnight"]
 )
 HEATMAP_GRADIENT_7: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_gradient_7", GRADIENT_7_FULL_FLOW
+    "eigenscribe_gradient_7", GRADIENT_PRESETS["sunset"]
 )
 HEATMAP_GRADIENT_8: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_gradient_8", GRADIENT_8_SYNTHWAVE
+    "eigenscribe_gradient_8", GRADIENT_PRESETS["cyberpunk"]
 )
 HEATMAP_SYNTHWAVE: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_synthwave", GRADIENT_8_SYNTHWAVE_REV
+    "eigenscribe_synthwave", tuple(reversed(GRADIENT_PRESETS["cyberpunk"]))
 )
 
-# 5-Stop Sequential Ramp Colormaps
-HEATMAP_RAMP_GREEN: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
-    "eigenscribe_ramp_green", RAMP_GREEN
+# Green Gradient Colormap
+HEATMAP_GREEN_GRADIENT: Final[LinearSegmentedColormap] = create_eigenscribe_colormap(
+    "eigenscribe_green_gradient", GRADIENT_PRESETS["green_gradient"]
 )
-HEATMAP_RAMP_BLUE: Final[LinearSegmentedColormap] = HEATMAP_GRADIENT_2
-HEATMAP_RAMP_PURPLE: Final[LinearSegmentedColormap] = HEATMAP_GRADIENT_5
-HEATMAP_RAMP_MAGENTA: Final[LinearSegmentedColormap] = HEATMAP_GRADIENT_7
 
 # Plotly Format Cyclic Phase Colorscale
 PLOTLY_CYCLIC_PHASE_COLORSCALE: Final[list[list[Any]]] = [
@@ -582,7 +341,6 @@ SEMANTIC_COLORMAPS: Final[dict[str, LinearSegmentedColormap]] = {
     ),
     "Cyclic Phase": HEATMAP_CYCLIC_PHASE,
     "Cosmic Cyan": HEATMAP_COSMIC_CYAN,
-    "Cosmic Sephirah": HEATMAP_COSMIC_SEPHIRAH,
     "Cosmic Void to Cyan": HEATMAP_COSMIC_VOID_TO_CYAN,
     "Cosmic Spectrum": HEATMAP_COSMIC_SPECTRUM,
     "Order Parameter [0, 1]": create_eigenscribe_colormap(
@@ -591,7 +349,7 @@ SEMANTIC_COLORMAPS: Final[dict[str, LinearSegmentedColormap]] = {
     ),
     "Spectral Density": create_eigenscribe_colormap(
         "eigenscribe_spectral",
-        [COLOR_BG, COLOR_SECONDARY_DARK, COLOR_PERNARY, COLOR_QUATERNARY_LIGHT],
+        [COLOR_BG, COLOR_SECONDARY_DARK, COLOR_QUINARY, COLOR_QUATERNARY_LIGHT],
     ),
     "Hamiltonian Energy": create_eigenscribe_colormap(
         "eigenscribe_energy",
@@ -605,10 +363,7 @@ SEMANTIC_COLORMAPS: Final[dict[str, LinearSegmentedColormap]] = {
     "Gradient 6 (Cyan-Pink)": HEATMAP_GRADIENT_6,
     "Gradient 7 (Full Flow)": HEATMAP_GRADIENT_7,
     "Gradient 8 (Synthwave)": HEATMAP_GRADIENT_8,
-    "Ramp Green": HEATMAP_RAMP_GREEN,
-    "Ramp Blue": HEATMAP_RAMP_BLUE,
-    "Ramp Purple": HEATMAP_RAMP_PURPLE,
-    "Ramp Magenta": HEATMAP_RAMP_MAGENTA,
+    "Green Gradient": HEATMAP_GREEN_GRADIENT,
 }
 
 # Canonical Colormap Registry
@@ -618,10 +373,8 @@ EIGENSCRIBE_COLORMAPS: Final[dict[str, LinearSegmentedColormap]] = {
     "light_green_to_dark_green": HEATMAP_LIGHT_GREEN_TO_DARK_GREEN,
     "cyclic_phase": HEATMAP_CYCLIC_PHASE,
     "cosmic_cyan": HEATMAP_COSMIC_CYAN,
-    "cosmic_sephirah": HEATMAP_COSMIC_SEPHIRAH,
     "cosmic_void_to_cyan": HEATMAP_COSMIC_VOID_TO_CYAN,
     "cosmic_spectrum": HEATMAP_COSMIC_SPECTRUM,
-    "sephirah_spectrum": HEATMAP_SEPHIRAH_SPECTRUM,
     "gradient_0": HEATMAP_GRADIENT_0,
     "gradient_1": HEATMAP_GRADIENT_1,
     "gradient_2": HEATMAP_GRADIENT_2,
@@ -632,10 +385,7 @@ EIGENSCRIBE_COLORMAPS: Final[dict[str, LinearSegmentedColormap]] = {
     "gradient_7": HEATMAP_GRADIENT_7,
     "gradient_8": HEATMAP_GRADIENT_8,
     "synthwave": HEATMAP_SYNTHWAVE,
-    "ramp_green": HEATMAP_RAMP_GREEN,
-    "ramp_blue": HEATMAP_RAMP_BLUE,
-    "ramp_purple": HEATMAP_RAMP_PURPLE,
-    "ramp_magenta": HEATMAP_RAMP_MAGENTA,
+    "green_gradient": HEATMAP_GREEN_GRADIENT,
     **{k.lower().split()[0]: v for k, v in SEMANTIC_COLORMAPS.items()},
 }
 
@@ -944,10 +694,8 @@ def _resolve_heatmap_colormap(style: str) -> Colormap:
         "light_green_to_dark_green": HEATMAP_LIGHT_GREEN_TO_DARK_GREEN,
         "cyclic_phase": HEATMAP_CYCLIC_PHASE,
         "cosmic_cyan": HEATMAP_COSMIC_CYAN,
-        "cosmic_sephirah": HEATMAP_COSMIC_SEPHIRAH,
         "cosmic_void_to_cyan": HEATMAP_COSMIC_VOID_TO_CYAN,
         "cosmic_spectrum": HEATMAP_COSMIC_SPECTRUM,
-        "sephirah_spectrum": HEATMAP_SEPHIRAH_SPECTRUM,
     }
 
     if style in style_map:

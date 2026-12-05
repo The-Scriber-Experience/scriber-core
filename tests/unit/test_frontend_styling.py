@@ -8,6 +8,7 @@ and ANSI TrueColor gradient engine.
 
 from __future__ import annotations
 
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 from eigenscribe.cli.messaging import cli_banner, cli_info, cli_success
@@ -51,26 +52,175 @@ def test_color_palette_validity() -> None:
     )
 
 
-def test_node_spectrum_and_sephirah_aliases_use_canonical_palette() -> None:
-    """Keep plotting spectra palette-derived without duplicate EIGEN lists."""
-    expected_nodes = {f"node_{node}": COLOR_PALETTE[f"node-{node}"] for node in range(10)}
-    expected_sephirah_nodes = list(expected_nodes.values())
-    expected_sephirah_labels = expected_sephirah_nodes.copy()
-    expected_sephirah_labels[5] = COLOR_PALETTE["sky_cyan"]
+def test_plot_theme_uses_canonical_palette_without_alias_layers() -> None:
+    """Keep plotting spectra canonical and remove redundant palette aliases."""
+    boilerplate_path = (
+        Path(__file__).resolve().parents[2] / "boilerplates" / "python" / "__init__.py"
+    )
+    boilerplate_spec = spec_from_file_location(
+        "visualization_boilerplate", boilerplate_path
+    )
+    assert boilerplate_spec is not None and boilerplate_spec.loader is not None
+    visualization_boilerplate = module_from_spec(boilerplate_spec)
+    boilerplate_spec.loader.exec_module(visualization_boilerplate)
 
-    assert plot_theme.EIGEN_NODES == expected_nodes
-    assert plot_theme.SEPHIRAH_NODE_COLORS == expected_sephirah_nodes
-    assert plot_theme.SEPHIRAH_LABEL_COLORS == expected_sephirah_labels
+    spectrum_start = tuple(
+        round(channel * 255) for channel in plot_theme.HEATMAP_COSMIC_SPECTRUM(0.0)[:3]
+    )
+    assert spectrum_start == hex_to_rgb(COLOR_PALETTE["node-9"])
+
+    deleted_aliases = (
+        "EIGEN_NODES",
+        "EIGEN_COLORS",
+        "EIGEN_CYAN",
+        "EIGEN_SKY",
+        "EIGEN_BLUE",
+        "EIGEN_PURPLE",
+        "EIGEN_NODE_NAMES",
+        "SEPHIRAH_CYCLE",
+        "COLOR_TEXT_SEPHIRAH",
+        "SEPHIRAH_NODES",
+        "SEPHIRAH_NODE_COLORS",
+        "SEPHIRAH_LABEL_COLORS",
+        "SEPHIRAH_NAMES",
+        "COLOR_SEPHIRAH_CYAN",
+        "COLOR_SEPHIRAH_BG",
+        "COLOR_SEPHIRAH_GLOW",
+        "COLOR_SEPHIRAH_BORDER",
+        "EIGENSCRIBE_GRADIENTS",
+        "GRADIENT_0_CYANS",
+        "GRADIENT_1_CYAN_SKY",
+        "GRADIENT_2_CYAN_BLUE",
+        "GRADIENT_3_TEAL_BLUE",
+        "GRADIENT_4_CYAN_PURPLE",
+        "GRADIENT_5_CYAN_DEEP_PURPLE",
+        "GRADIENT_6_CYAN_PINK",
+        "GRADIENT_7_FULL_FLOW",
+        "GRADIENT_8_SYNTHWAVE",
+        "GRADIENT_8_SYNTHWAVE_REV",
+        "RAMP_GREEN",
+        "RAMP_BLUE",
+        "RAMP_PURPLE",
+        "RAMP_MAGENTA",
+        "RAMP_DEEP_PURPLE",
+        "RAMP_DEEP_VIOLET",
+        "RAMP_SKY_BLUE",
+        "PALETTE_PINK_AMBER",
+        "PALETTE_NEON_GREEN",
+        "PALETTE_CYAN_BLUE",
+        "PALETTE_BLUE_VIOLET",
+        "PALETTE_INDIGO_MAGENTA",
+        "PALETTE_PINK_AMBER_MAP",
+        "PALETTE_NEON_GREEN_MAP",
+        "PALETTE_CYAN_BLUE_MAP",
+        "PALETTE_BLUE_VIOLET_MAP",
+        "PALETTE_INDIGO_MAGENTA_MAP",
+        "RAMP_GREEN_MAP",
+        "RAMP_BLUE_MAP",
+        "RAMP_PURPLE_MAP",
+        "RAMP_MAGENTA_MAP",
+        "COMPARISON_PALETTES",
+        "STYLE_1_PALETTE",
+        "STYLE_3_PALETTE",
+        "STYLE_4_PALETTE",
+        "NETWORKX_GRAPHS_PALETTE",
+        "FOUR_COLOR_ACCENT",
+        "HEATMAP_COSMIC_SEPHIRAH",
+        "HEATMAP_SEPHIRAH_SPECTRUM",
+        "HEATMAP_RAMP_BLUE",
+        "HEATMAP_RAMP_PURPLE",
+        "HEATMAP_RAMP_MAGENTA",
+        "HEATMAP_RAMP_GREEN",
+    )
+    assert all(not hasattr(plot_theme, name) for name in deleted_aliases)
+    assert all(not hasattr(plots_module, name) for name in deleted_aliases)
+    assert all(not hasattr(visualization_boilerplate, name) for name in deleted_aliases)
+    assert {
+        "cosmic_sephirah",
+        "sephirah_spectrum",
+        "ramp_green",
+        "ramp_blue",
+        "ramp_purple",
+        "ramp_magenta",
+    }.isdisjoint(plot_theme.EIGENSCRIBE_COLORMAPS)
+    assert "green_gradient" in plot_theme.EIGENSCRIBE_COLORMAPS
     assert not hasattr(colors_module, "EIGEN_NODE_COLORS")
     assert not hasattr(colors_module, "EIGEN_LABEL_COLORS")
     assert not hasattr(frontend_module, "EIGEN_NODE_COLORS")
     assert not hasattr(frontend_module, "EIGEN_LABEL_COLORS")
     assert not hasattr(tse_module, "EIGEN_NODE_COLORS")
     assert not hasattr(tse_module, "EIGEN_LABEL_COLORS")
-    assert not hasattr(plots_module, "EIGEN_NODE_COLORS")
-    assert not hasattr(plots_module, "EIGEN_LABEL_COLORS")
-    assert not hasattr(plot_theme, "EIGEN_NODE_COLORS")
-    assert not hasattr(plot_theme, "EIGEN_LABEL_COLORS")
+
+
+def test_semantic_pink_tokens_use_quinary_spelling() -> None:
+    """Use the corrected quinary spelling for the pink semantic role."""
+    assert plot_theme.COLOR_QUINARY == COLOR_PALETTE["vivid_pink"]
+    assert plot_theme.COLOR_QUINARY_LIGHT == COLOR_PALETTE["pale_orchid_pink"]
+    assert plot_theme.COLOR_QUINARY_DARK == COLOR_PALETTE["dark_berry"]
+    assert plot_theme.THEME_TOKENS["quinary"] == plot_theme.COLOR_QUINARY
+    assert plot_theme.THEME_TOKENS["quinary_light"] == plot_theme.COLOR_QUINARY_LIGHT
+    assert plot_theme.THEME_TOKENS["quinary_dark"] == plot_theme.COLOR_QUINARY_DARK
+    assert not any("pernary" in key for key in plot_theme.THEME_TOKENS)
+    assert not hasattr(plot_theme, "COLOR_PERNARY")
+
+
+def test_theme_tokens_keep_roles_and_omit_unconsumed_aliases() -> None:
+    """Keep the supported token roles without duplicate alias entries."""
+    expected_tokens = {
+        "bg",
+        "surface",
+        "surface_elevated",
+        "border",
+        "grid",
+        "text",
+        "text_bright",
+        "text_muted",
+        "text_subtle",
+        "text_accent",
+        "cosmic_bg",
+        "cosmic_glow",
+        "cosmic_border",
+        "tooltip_bg",
+        "tooltip_border",
+        "glass_indigo",
+        "glass_purple",
+        "glass_violet",
+        "glass_cyan",
+        "glass_cyan_glow",
+        "glass_blue",
+        "glass_sky",
+        "primary",
+        "secondary",
+        "tertiary",
+        "quaternary",
+        "quinary",
+    }
+    deleted_tokens = {
+        "math",
+        "eigen_cyan",
+        "eigen_sky",
+        "eigen_blue",
+        "eigen_purple",
+        *(f"eigen_node_{node}" for node in range(10)),
+        "cyan_pure",
+        "blue_vibrant",
+        "blue_azure",
+        "blue_sky_light",
+        "purple_soft",
+        "indigo_accent",
+        "violet_deep",
+        "pink_hot",
+        "orange_bright",
+        "orange_coral",
+        "amber_warm",
+        "accent_green",
+        "accent_blue",
+        "accent_magenta",
+        "accent_amber",
+    }
+
+    assert expected_tokens.issubset(plot_theme.THEME_TOKENS)
+    assert deleted_tokens.isdisjoint(plot_theme.THEME_TOKENS)
 
 
 def test_added_palette_tokens_and_aurora_preset_match_reference_doc() -> None:
