@@ -1,10 +1,13 @@
 # 🧿 Scriber Labs: Agent Workspace Index
 
+Welcome to the canonical environment index for autonomous development agents. 
+This workspace enforces strict structural layout layering, deterministic mathematical simulation profiling, 
+uncompromising code verification rules, and automated workspace consistency across Scriber 
+Labs projects, installable via PyPI. It serves as a versioned source of truth for design tokens that bootstraps AI agent workspaces with consistent rules 
+
 [![Publish to PyPI](https://github.com/The-Scriber-Experience/scriber-core/actions/workflows/publish.yml/badge.svg)](https://github.com/The-Scriber-Experience/scriber-core/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/scriber-core.svg)](https://pypi.org/project/scriber-core/)
 [![Python versions](https://img.shields.io/pypi/pyversions/scriber-core.svg)](https://pypi.org/project/scriber-core/)
-
-Welcome to the canonical environment index for autonomous development agents. This workspace enforces strict structural layout layering, deterministic mathematical simulation profiling, uncompromising code verification rules, and automated workspace consistency.
 
 ## 🧭 System Onboarding Directory
 
