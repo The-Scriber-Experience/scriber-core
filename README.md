@@ -44,7 +44,7 @@ Welcome to the canonical environment index for autonomous development agents. Th
 │       │   └── vt_mode.py            # Windows Virtual Terminal mode support
 │       └── frontend/                 # 🎨 Frontend, design tokens & styling subsystem
 │           ├── __init__.py
-│           ├── colors.py             # Canonical palette (COLOR_PALETTE), semantic/CLI/EIGEN roles, RGB, hex_to_rgb
+│           ├── colors.py             # Canonical COLOR_PALETTE tokens, RGB, and hex_to_rgb
 │           ├── gradients.py          # Golden ratio TrueColor multi-stop gradient engine (GRADIENT_PRESETS)
 │           └── the_scriber_experience/   # 🔱 The Scriber Experience (TSE) styling subsystems
 │               ├── __init__.py
@@ -63,7 +63,7 @@ Welcome to the canonical environment index for autonomous development agents. Th
 │   ├── AGENTS.md                     # Canonical agent guidelines & workspace directives
 │   └── skills/
 │       └── tse-visual-styling/       # Workspace skill for The Scriber Experience (TSE) visual system
-├── pyproject.toml                    # PyPI packaging & uv dependency configuration (v2.0.2)
+├── pyproject.toml                    # PyPI packaging & uv dependency configuration (v3.1.1)
 └── README.md                         # Master onboarding index (This file)
 ```
 
@@ -115,9 +115,17 @@ eigenscribe
 
 Alternatively, run `uv run eigenscribe` without activating the environment. Windows MSYS pipe output is configured as UTF-8 unless `PYTHONIOENCODING` is explicitly set. If you installed an editable copy into a separate environment, activate that same environment and run `uv pip install --editable .`; an `eigenscribe` executable elsewhere on `PATH` may still use its own older Click installation. The CLI warns when it detects Click older than 8.5 in an MSYS terminal. Redirected output to ordinary files is left unchanged by Windows console setup. In PyCharm, enable terminal emulation for the Run output console; other terminal emulators or IDE consoles that do not support TrueColor may show limited or no color.
 
-### Optional visualization dependencies
+### Installation extras
 
-The base install provides the CLI, color palette, gradients, and Mermaid helpers using only Click and pyfiglet. Install plotting support with `pip install 'scriber-core[viz]'` or `uv sync --extra viz`; the `full` extra also installs `ipykernel` for notebook workflows. Plot-specific commands such as `eigenscribe theme --format rcparams` require the `viz` extra and explain how to install it when it is missing.
+The base install provides the CLI, color palette, gradients, and Mermaid helpers using Click and pyfiglet. Choose an extra based on the features you need:
+
+| Install | `pip` | `uv` | Includes |
+| --- | --- | --- | --- |
+| Base | `pip install scriber-core` | `uv add scriber-core` | CLI, palette, gradients, and Mermaid helpers |
+| Visualization | `pip install "scriber-core[viz]"` | `uv add "scriber-core[viz]"` | Base package plus NumPy, SciPy, Matplotlib, Seaborn, and NetworkX |
+| Full / notebooks | `pip install "scriber-core[full]"` | `uv add "scriber-core[full]"` | Visualization dependencies plus `ipykernel` |
+
+In a checkout of this repository, use `uv sync --extra dev` for development or `uv sync --extra viz` to work on visualization features. Plot-specific commands such as `eigenscribe theme --format rcparams` require the `viz` extra and explain how to install it when it is missing.
 
 ### 🎯 Cognitive Load & ADHD Semantic Color Coding
 
@@ -180,7 +188,7 @@ uv run eigenscribe mermaid --sample
 
 ### 🚀 Automated PyPI Release & Consumption
 
-Releases are published automatically by the [`.github/workflows/publish.yml`](.github/workflows/publish.yml) GitHub Actions workflow, which tests (Python 3.10–3.12), builds with `uv build`, and uploads to PyPI via **Trusted Publishing (OIDC — no stored tokens)** whenever a `vX.Y.Z` SemVer tag is pushed. Manual `workflow_dispatch` runs can also target TestPyPI. See `docs/workspace-setup-guide.md` (Section 11) for the release protocol and the one-time PyPI Trusted Publisher setup.
+Releases are published automatically by the [`.github/workflows/publish.yml`](https://github.com/The-Scriber-Experience/scriber-core/blob/main/.github/workflows/publish.yml) GitHub Actions workflow, which tests (Python 3.10–3.12), builds with `uv build`, and uploads to PyPI via **Trusted Publishing (OIDC — no stored tokens)** whenever a `vX.Y.Z` SemVer tag is pushed. Manual `workflow_dispatch` runs can also target TestPyPI. See the [workspace setup guide](https://github.com/The-Scriber-Experience/scriber-core/blob/main/docs/workspace-setup-guide.md) (Section 11) for the release protocol and the one-time PyPI Trusted Publisher setup.
 
 Once published, bootstrap any other project with the shared workspace, CLI, and styling tokens:
 
@@ -195,20 +203,30 @@ eigenscribe --help
 python -c "from eigenscribe.frontend import COLOR_PALETTE, GRADIENT_PRESETS; print(len(COLOR_PALETTE))"
 ```
 
-### Import namespace migration
+### Migrating to 3.0+
 
-The Python import namespace is now `eigenscribe`; update imports such as `from scriber_core.frontend import ...` to `from eigenscribe.frontend import ...`. This is a breaking import change for existing consumers. The installed distribution remains `scriber-core`, and the CLI remains `eigenscribe`.
+The 3.0 release changed the Python import namespace and removed legacy palette, gradient, and theme aliases. The installed distribution remains `scriber-core`, while imports use `eigenscribe` and the CLI command remains `eigenscribe`:
 
-For detailed, step-by-step walkthroughs, see [`docs/workspace-setup-guide.md`](docs/workspace-setup-guide.md).
+```python
+# Before
+from scriber_core.frontend import COLOR_PALETTE
+
+# After
+from eigenscribe.frontend import COLOR_PALETTE
+```
+
+Rename `COLOR_PERNARY`, `COLOR_PERNARY_LIGHT`, and `COLOR_PERNARY_DARK` to their `COLOR_QUINARY` counterparts, and update the matching `THEME_TOKENS` keys from `pernary` to `quinary`. Replace removed color and gradient aliases with lookups in the canonical `COLOR_PALETTE` and `GRADIENT_PRESETS` dictionaries. The plotting name `HEATMAP_RAMP_GREEN` was renamed to `HEATMAP_GREEN_GRADIENT`; consult the [3.0.0 changelog](https://github.com/The-Scriber-Experience/scriber-core/blob/main/CHANGELOG.md) for the complete list of API removals and renames.
+
+For detailed, step-by-step walkthroughs, see the [workspace setup guide](https://github.com/The-Scriber-Experience/scriber-core/blob/main/docs/workspace-setup-guide.md).
 
 ## 🎛️ Agent Execution House Rules & End-of-Run Consistency
 
 Before executing any generation loop, training pass, or asset construction, agents must ingest and strictly conform to the sub-system specifications:
 
-1. **Python Rules (`/house-rules/python-rules.md`)**: Forces explicit LaTeX/text derivations, checks array dimensionality boundaries to eliminate silent broadcasting traps, binds modern `np.random.default_rng()` constraints, and mandates explicit `__all__` exports.
-2. **CSS Rules (`/house-rules/css-rules.md`)**: Dictates strict, predictable flex/grid container scaffolds using the Eigenscribe high-contrast token spectrum.
+1. **[Python Rules](https://github.com/The-Scriber-Experience/scriber-core/blob/main/house-rules/python-rules.md)**: Forces explicit LaTeX/text derivations, checks array dimensionality boundaries to eliminate silent broadcasting traps, binds modern `np.random.default_rng()` constraints, and mandates explicit `__all__` exports.
+2. **[CSS Rules](https://github.com/The-Scriber-Experience/scriber-core/blob/main/house-rules/css-rules.md)**: Dictates strict, predictable flex/grid container scaffolds using the Eigenscribe high-contrast token spectrum.
 3. **End-of-Run File Consistency & Hygiene**:
-   - For palette or gradient changes, follow the targeted maintenance matrix in [`.junie/AGENTS.md`](.junie/AGENTS.md) and update direct consumers only; dynamic CLI views derive from the canonical dictionaries.
+   - For palette or gradient changes, follow the targeted maintenance matrix in [`.junie/AGENTS.md`](https://github.com/The-Scriber-Experience/scriber-core/blob/main/.junie/AGENTS.md) and update direct consumers only; dynamic CLI views derive from the canonical dictionaries.
    - For other changes, verify the affected configuration, documentation, public exports, and tests rather than sweeping unrelated files.
    - No orphan, out-of-sync, or undocumented artifacts may remain at the end of a run.
 
@@ -224,13 +242,13 @@ For each repository, establish:
 
 Packaging, versioning, branching, CLI architecture, and scientific parameter validation standards are synthesized from modern PEP 517/518/621 declarative tooling (`uv`, `hatchling`) and the CERFACS COOP software engineering standards:
 
-- **COOP Gold Standard**: Dauptain, Antoine. *"Python packages: the COOP gold standard"*, The COOP Blog, CERFACS (Feb 21, 2022). [Web](https://cerfacs.fr/coop/coop-standard-on-python-pkges) | Local: [`docs/COOP_blog/Python packages_ the COOP gold standard · The COOP Blog.html`](docs/COOP_blog/Python%20packages_%20the%20COOP%20gold%C2%A0standard%20%C2%B7%20The%20COOP%20Blog.html)
-- **COOP Packaging Guide**: *"Packaging guide"*, The COOP Blog, CERFACS. [Web](https://cerfacs.fr/coop/packaging-guide) | Local: [`docs/COOP_blog/Packaging guide · The COOP Blog.html`](docs/COOP_blog/Packaging%C2%A0guide%20%C2%B7%20The%20COOP%20Blog.html)
-- **COOP Click CLI Architecture**: *"The COOP Click Command line interfaces"*, The COOP Blog, CERFACS. [Web](https://cerfacs.fr/coop/the-coop-click-command-line-interfaces) | Local: [`docs/COOP_blog/The COOP Click Command line interfaces · The COOP Blog.html`](docs/COOP_blog/The%20COOP%20Click%20Command%20line%C2%A0interfaces%20%C2%B7%20The%20COOP%20Blog.html)
-- **COOP Cactus Branching Model**: *"The Coop Cactus branching model"*, The COOP Blog, CERFACS. [Web](https://cerfacs.fr/coop/the-coop-cactus-branching-model) | Local: [`docs/COOP_blog/The Coop Cactus branching model · The COOP Blog.html`](docs/COOP_blog/The%20Coop%20Cactus%20branching%C2%A0model%20%C2%B7%20The%20COOP%20Blog.html)
-- **JSON Schema for Scientific Applications**: *"Using the json-SCHEMA standard for scientific applications"*, The COOP Blog, CERFACS. [Web](https://cerfacs.fr/coop/using-the-json-schema-standard-for-scientific-applications) | Local: [`docs/COOP_blog/Using the json-SCHEMA standard for scientific applications_ · The COOP Blog.html`](docs/COOP_blog/Using%20the%20json-SCHEMA%20standard%20for%20scientific%C2%A0applications_%20%C2%B7%20The%20COOP%20Blog.html)
+- **COOP Gold Standard**: Dauptain, Antoine. *"Python packages: the COOP gold standard"*, The COOP Blog, CERFACS (Feb 21, 2022). [Web](https://cerfacs.fr/coop/coop-standard-on-python-pkges) | [Local archive files](https://github.com/The-Scriber-Experience/scriber-core/tree/main/docs/COOP_blog)
+- **COOP Packaging Guide**: *"Packaging guide"*, The COOP Blog, CERFACS. [Web](https://cerfacs.fr/coop/packaging-guide) | [Local archive files](https://github.com/The-Scriber-Experience/scriber-core/tree/main/docs/COOP_blog)
+- **COOP Click CLI Architecture**: *"The COOP Click Command line interfaces"*, The COOP Blog, CERFACS. [Web](https://cerfacs.fr/coop/the-coop-click-command-line-interfaces) | [Local archive files](https://github.com/The-Scriber-Experience/scriber-core/tree/main/docs/COOP_blog)
+- **COOP Cactus Branching Model**: *"The Coop Cactus branching model"*, The COOP Blog, CERFACS. [Web](https://cerfacs.fr/coop/the-coop-cactus-branching-model) | [Local archive files](https://github.com/The-Scriber-Experience/scriber-core/tree/main/docs/COOP_blog)
+- **JSON Schema for Scientific Applications**: *"Using the json-SCHEMA standard for scientific applications"*, The COOP Blog, CERFACS. [Web](https://cerfacs.fr/coop/using-the-json-schema-standard-for-scientific-applications) | [Local archive files](https://github.com/The-Scriber-Experience/scriber-core/tree/main/docs/COOP_blog)
 
-For exhaustive architecture specifications and step-by-step guides, consult [`docs/workspace-setup-guide.md`](docs/workspace-setup-guide.md).
+For exhaustive architecture specifications and step-by-step guides, consult the [workspace setup guide](https://github.com/The-Scriber-Experience/scriber-core/blob/main/docs/workspace-setup-guide.md).
 
 ---
 🔬 *Eigenscribe Inc. 2025-2026. Part of the Scriber Labs Research Framework.*

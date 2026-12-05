@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.1] - 2026-12-05
+
+### Changed
+- Updated the README with current installation extras, the 3.0 migration notes, and PyPI-compatible documentation links.
+- Bumped the distribution and runtime package versions to `3.1.1`.
+
 ## [3.1.0] - 2026-12-05
 
 ### Changed
