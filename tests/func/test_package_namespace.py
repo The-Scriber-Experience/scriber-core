@@ -74,6 +74,44 @@ def test_distribution_requires_click_with_truecolor_safe_windows_output() -> Non
     assert any(requirement.lower().startswith("click>=8.5") for requirement in requirements)
 
 
+def test_full_extra_reuses_viz_extra() -> None:
+    distribution = importlib.metadata.distribution("scriber-core")
+    requirements = distribution.requires or []
+    project_metadata = (PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    full_extra = re.search(
+        r"(?ms)^\[project\.optional-dependencies\].*?^full\s*=\s*\[(.*?)^\]",
+        project_metadata,
+    )
+    assert full_extra is not None
+    assert re.findall(r'"([^"]+)"', full_extra.group(1)) == [
+        "scriber-core[viz]",
+        "ipykernel>=7.3.0",
+    ]
+
+    full_requirements = [
+        requirement
+        for requirement in requirements
+        if re.search(r"\bextra\s*==\s*['\"]full['\"]", requirement, re.IGNORECASE)
+    ]
+    full_requirement_names = {
+        re.split(
+            r"[<=>!~\[]",
+            requirement.split(";", maxsplit=1)[0].strip(),
+            maxsplit=1,
+        )[0].lower()
+        for requirement in full_requirements
+    }
+
+    assert {
+        "ipykernel",
+        "matplotlib",
+        "networkx",
+        "numpy",
+        "scipy",
+        "seaborn",
+    }.issubset(full_requirement_names)
+
+
 def test_top_level_module_launcher() -> None:
     result = _run_python("-m", "eigenscribe", "--help")
 
