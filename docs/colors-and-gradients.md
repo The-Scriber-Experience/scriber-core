@@ -175,7 +175,9 @@ The legacy hue-family headings below are for readability only; the package maint
 
 ## 🌈 2. Linear Gradient Engine & Preset Catalog
 
-All multi-stop TrueColor gradients in `src/eigenscribe/frontend/gradients.py` support mathematical Golden Ratio stop proportioning ($\phi \approx 1.618$). Segment proportions decrease from left to right according to $w_k = (1/\phi)^k$, providing cognitive grounding with prominent blue/cyan start stops tapering into violet/pink.
+Multi-stop TrueColor gradients in `src/eigenscribe/frontend/gradients.py` support mathematical Golden Ratio stop proportioning ($\phi \approx 1.618$). `multi_gradient()` defaults to segment proportions that decrease from left to right according to $w_k = (1/\phi)^k$, providing prominent starting stops that taper towards the final color.
+
+Pass `golden_ratio_direction="increasing"` to `multi_gradient()` to grow segment lengths from left to right. This mirrors the default stop positions without changing the order of the colors. The direction option has no effect when `golden_ratio_scale=False` or when there are only two stops; disabling scaling uses evenly spaced segments.
 
 ### 🌟 Registered Gradient Presets (`GRADIENT_PRESETS`)
 

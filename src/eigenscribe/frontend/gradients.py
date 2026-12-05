@@ -13,7 +13,7 @@ Date: November 14, 2026
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Final
+from typing import Final, Literal
 
 import sys
 
@@ -113,9 +113,9 @@ GRADIENT_PRESETS: Final[dict[str, tuple[str, ...]]] = {
     # 💚 Green Gradient: Tropical Teal (#01e8bd) -> Success Emerald (#10b981) -> Bright Chartreuse (#70e000)
     "green_gradient": (
         COLOR_PALETTE["tropical_teal"],
-        COLOR_PALETTE["success_emerald"],
-        COLOR_PALETTE["bright_chartreuse"],
+        COLOR_PALETTE["green_pond"],
         COLOR_PALETTE["node-9"],
+        COLOR_PALETTE["bright_chartreuse"],
     ),
     # 💜 Purple Gradient: Royal Purple (#7209b7) -> Bright Purple (#a855f7) -> Bright Violet (#7c3aed)
     "purple_gradient": (
@@ -174,13 +174,14 @@ def multi_gradient(
     *,
     bold: bool = True,
     golden_ratio_scale: bool = True,
+    golden_ratio_direction: Literal["decreasing", "increasing"] = "decreasing",
 ) -> str:
     """
     Return text formatted with an ANSI TrueColor gradient across multiple color stops.
 
-    When `golden_ratio_scale` is True (default), segment lengths decrease from
-    left to right according to the Golden Ratio (phi ≈ 1.618), giving greater proportion
-    to the starting blue hues on the left and tapering towards purple/pink on the right.
+    When `golden_ratio_scale` is True (default), segment lengths follow the Golden Ratio
+    (phi ≈ 1.618). By default they decrease from left to right; set
+    `golden_ratio_direction` to "increasing" to grow segment lengths from left to right.
 
     Parameters
     ----------
@@ -192,8 +193,10 @@ def multi_gradient(
     bold : bool, default=True
         Whether to apply bold ANSI formatting.
     golden_ratio_scale : bool, default=True
-        Whether to scale color segment proportions using the Golden Ratio (phi ≈ 1.618)
-        decreasing from left to right.
+        Whether to scale color segment proportions using the Golden Ratio (phi ≈ 1.618).
+    golden_ratio_direction : {"decreasing", "increasing"}, default="decreasing"
+        Whether Golden Ratio segment lengths decrease or increase from left to right.
+        This option has no effect when scaling is disabled or when there are only two stops.
 
     Returns
     -------
@@ -203,13 +206,18 @@ def multi_gradient(
     Raises
     ------
     ValueError
-        If fewer than two color stops are provided.
+        If fewer than two color stops are provided or `golden_ratio_direction` is invalid.
     """
     if not text:
         return ""
 
     if len(colors) < 2:
         raise ValueError("Provide at least two colors for a gradient")
+
+    if golden_ratio_direction not in ("decreasing", "increasing"):
+        raise ValueError(
+            "golden_ratio_direction must be 'decreasing' or 'increasing'"
+        )
 
     rgb_colors = [_normalize_color(color) for color in colors]
     style = "1;" if bold else ""
@@ -218,6 +226,8 @@ def multi_gradient(
 
     if golden_ratio_scale and num_stops > 2:
         stop_positions = compute_golden_ratio_stop_positions(num_stops)
+        if golden_ratio_direction == "increasing":
+            stop_positions = [1.0 - position for position in reversed(stop_positions)]
     else:
         stop_positions = [i / segments for i in range(num_stops)]
 
@@ -350,7 +360,7 @@ def _run_smoke_test() -> None:
         gradient = multi_gradient("████████████████████████████████████████████████████████", stops)
         _safe_print(f"  {preset_name}: {gradient}")
 
-    _safe_print("\n✅ gradients.py smoke tests passed.")
+    _safe_print("\n✅💨 gradients.py smoke tests passed.")
 
 
 # -----------------------------------------------------------------------------------------------------------

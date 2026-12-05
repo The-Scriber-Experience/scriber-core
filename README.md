@@ -151,8 +151,9 @@ To ensure strict visual fidelity across CLI TrueColor output, Matplotlib/Seaborn
 3. **Deterministic RGB Normalization**:
    - The `hex_to_rgb(hex_code)` utility in `src/eigenscribe/frontend/colors.py` provides deterministic conversion from hex strings to `(R, G, B)` integer tuples for ANSI escape sequence generation (`\033[38;2;R;G;Bm`).
 4. **Golden Ratio Multi-Stop Gradient Interpolation**:
-   - Multi-stop gradients computed via `multi_gradient()` scale keyframe segment lengths according to the Golden Ratio ($\phi \approx 1.618$, $w_k = (1/\phi)^k$).
-   - Segments taper smoothly from dominant blues and cyans on the left to violets, purples, and magentas on the right.
+    - Multi-stop gradients computed via `multi_gradient()` scale keyframe segment lengths according to the Golden Ratio ($\phi \approx 1.618$, $w_k = (1/\phi)^k$).
+    - Segments taper smoothly from dominant blues and cyans on the left to violets, purples, and magentas on the right.
+    - Pass `golden_ratio_direction="increasing"` to `multi_gradient()` to grow segment lengths from left to right; the default is `"decreasing"`.
 
 ---
 

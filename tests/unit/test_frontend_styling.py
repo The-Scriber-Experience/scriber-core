@@ -8,8 +8,11 @@ and ANSI TrueColor gradient engine.
 
 from __future__ import annotations
 
+import re
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+
+import pytest
 
 from eigenscribe.cli.messaging import cli_banner, cli_info, cli_success
 from eigenscribe import frontend as frontend_module
@@ -281,6 +284,70 @@ def test_gradient_engine() -> None:
 
     # Empty string handling
     assert multi_gradient("") == ""
+
+
+def test_multi_gradient_golden_ratio_direction() -> None:
+    """Verify Golden Ratio scaling can increase segment lengths left to right."""
+    colors = ((0, 0, 0), (100, 0, 0), (100, 100, 0), (100, 100, 100))
+    text = "x" * 101
+
+    def rendered_colors(output: str) -> list[tuple[int, int, int]]:
+        return [
+            tuple(map(int, channels))
+            for channels in re.findall(
+                r"\033\[(?:1;)?38;2;(\d+);(\d+);(\d+)m", output
+            )
+        ]
+
+    decreasing = rendered_colors(multi_gradient(text, colors, bold=False))
+    increasing = rendered_colors(
+        multi_gradient(
+            text,
+            colors,
+            bold=False,
+            golden_ratio_direction="increasing",
+        )
+    )
+
+    assert len(increasing) == len(text)
+    assert increasing[30] == (100, 35, 0)
+    assert increasing[70] == (100, 100, 40)
+    assert decreasing[30] == (60, 0, 0)
+    assert decreasing[70] == (100, 65, 0)
+
+    unscaled_increasing = multi_gradient(
+        text,
+        colors,
+        bold=False,
+        golden_ratio_scale=False,
+        golden_ratio_direction="increasing",
+    )
+    unscaled_decreasing = multi_gradient(
+        text,
+        colors,
+        bold=False,
+        golden_ratio_scale=False,
+        golden_ratio_direction="decreasing",
+    )
+    assert unscaled_increasing == unscaled_decreasing
+
+    two_stops_increasing = multi_gradient(
+        text, colors[:2], golden_ratio_direction="increasing"
+    )
+    two_stops_decreasing = multi_gradient(
+        text, colors[:2], golden_ratio_direction="decreasing"
+    )
+    assert two_stops_increasing == two_stops_decreasing
+    assert multi_gradient("x", colors, golden_ratio_direction="increasing").startswith(
+        "\033[1;38;2;0;0;0mx"
+    )
+    assert multi_gradient("", golden_ratio_direction="increasing") == ""
+
+    with pytest.raises(ValueError, match="at least two colors"):
+        multi_gradient("x", colors[:1], golden_ratio_direction="increasing")
+
+    with pytest.raises(ValueError, match="golden_ratio_direction"):
+        multi_gradient("x", colors, golden_ratio_direction="sideways")
 
 
 def test_cli_messaging() -> None:

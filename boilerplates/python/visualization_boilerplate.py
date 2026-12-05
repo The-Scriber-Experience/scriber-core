@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from typing import Any, Final
 
+from eigenscribe.frontend import GRADIENT_PRESETS
 from eigenscribe.frontend.colors import COLOR_PALETTE
 
 try:
@@ -30,6 +31,8 @@ try:
 except ImportError:
     go = None
     HAS_PLOTLY = False
+
+from eigenscribe.frontend import COLOR_PALETTE, GRADIENT_PRESETS, multi_gradient
 
 from eigenscribe.frontend.the_scriber_experience.plots.theme import (
     apply_cosmic_theme,
@@ -94,7 +97,12 @@ def bootstrap_figure(
 
 def _run_smoke_test() -> None:
     """Validate figure bootstrapping and colormap registration."""
-    print("💨 Running visualization_boilerplate.py smoke tests...")
+    print("👟💨", multi_gradient(
+        "Running visualization_boilerplate.py smoke tests...",
+        GRADIENT_PRESETS["blue_gradient"],
+        golden_ratio_scale=True,
+        golden_ratio_direction="increasing",
+    ))
     fig, ax = bootstrap_figure(1, 1, figsize=(6.0, 4.0))
     x = np.linspace(0.0, 10.0, 100)
     y = np.sin(x)
@@ -104,7 +112,11 @@ def _run_smoke_test() -> None:
     ax.set_ylabel("Amplitude")
     ax.legend()
     plt.close(fig)
-    print("✅ visualization_boilerplate.py smoke tests passed.")
+    print("✅💨", multi_gradient(
+        "visualization_boilerplate.py smoke tests passed.",
+        GRADIENT_PRESETS["green_gradient"],
+        golden_ratio_scale=True,
+    ))
 
 
 # -----------------------------------------------------------------------------------------------------------

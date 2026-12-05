@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Added a `golden_ratio_direction` option to `multi_gradient()` for increasing or decreasing Golden Ratio segment lengths from left to right.
+
 ## [3.1.1] - 2026-12-05
 
 ### Changed
