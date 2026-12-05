@@ -218,4 +218,4 @@ A comprehensive utilitarian review of design token architecture and styling subs
 4. **Terminal Compatibility**:
    - CLI output supports TrueColor rendering and Windows Virtual Terminal Processing; real Git Bash rendering is still awaiting terminal-specific verification (tracked in `TODO.md`).
 5. **Deterministic Testing Rigor**:
-   - Built-in smoke testing and 100% automated test suite coverage (`pytest`) guaranteeing zero regressions during package refactoring.
+   - Built-in smoke testing and automated `pytest` coverage for palette, gradient, and preset invariants provide focused regression checks during refactoring.

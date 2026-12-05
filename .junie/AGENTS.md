@@ -6,7 +6,7 @@
 
 ## 📌 Repository Identity
 
-**Distribution:** `scriber-core` (v3.0.0)
+**Distribution:** `scriber-core` (v3.1.2)
 **Purpose:** Canonical workspace baseline for Eigenscribe Inc. and Scriber Labs, providing deterministic CLI styling tools, TrueColor gradient engines, design tokens, visualization themes, and the Scriber Experience (TSE) subsystem. Distributed via Git submodules, template cloning, or installable Python packaging.
 
 **Import package:** One installable package under `src/eigenscribe/`, with `frontend` and `cli` subpackages.
@@ -20,6 +20,7 @@
 | [`pyproject.toml`](pyproject.toml) | PEP 621 metadata, `hatchling` build backend, `uv` tooling config, dependencies, and CLI entry points. |
 | [`docs/colors-and-gradients.md`](docs/colors-and-gradients.md) | Human-readable token and preset catalog synchronized with canonical dictionaries. |
 | [`docs/PYPI_UPLOAD.md`](docs/PYPI_UPLOAD.md) | Repository-specific Trusted Publishing and tagged release walkthrough. |
+| [`assets/images/`](assets/images/) | Canonical Eigenscribe logo, favicon, and background artwork shared across TSE and Scriber Labs interfaces. |
 
 ---
 
@@ -31,7 +32,7 @@ All paths are relative to the project root. Agents must consult these before any
 | :--- | :--- | :--- |
 | `house-rules` | `house-rules/python-rules.md` | Core rules for Python development: mathematical typography, modern RNG, typing, package hygiene, docstrings, and script flow. |
 | `house-rules` | `house-rules/css-rules.md` | The Scriber Experience design system: 4-layer token hierarchy, glassmorphism baseline, ADHD semantic color coding, and golden ratio spacing. |
-| `docs` | `docs/workspace-setup-guide.md` | Canonical workspace distribution, packaging, Diátaxis Sphinx docs, testing, and PyPI release guide. |
+| `docs` | `docs/workspace-setup-guide.md` | Canonical workspace distribution, packaging, Markdown documentation, testing, and PyPI release guide. |
 | `docs/COOP_blog` | `docs/COOP_blog/python-packages-digest.md` | COOP packaging, versioning, testing, documentation, CI, and CLI standard; summarizes the adjacent archival HTML. |
 | `docs/COOP_blog` | `docs/COOP_blog/packaging-guide-digest.md` | Package structure, installability, distribution contents, and modern packaging adaptation; summarizes the adjacent archival HTML. |
 | `docs/COOP_blog` | `docs/COOP_blog/click-cli-digest.md` | Click entry points, lightweight imports, command construction, and CLI error/testing practices; summarizes the adjacent archival HTML. |
@@ -39,9 +40,10 @@ All paths are relative to the project root. Agents must consult these before any
 | `docs/COOP_blog` | `docs/COOP_blog/json-schema-digest.md` | JSON Schema validation, scientific input documentation, error reporting, completion, and structured data; summarizes the adjacent archival HTML. |
 | `src/eigenscribe/frontend` | `src/eigenscribe/frontend/gradients.py` | ANSI TrueColor multi-stop linear RGB gradient engine and color-stop presets. |
 | `src/eigenscribe/frontend` | `src/eigenscribe/frontend/colors.py` | Canonical named palette, semantic roles, and deterministic hex/RGB helpers. |
-| `boilerplates` | `../boilerplates/python/cli_boilerplate.py` | Gold standard reference script template implementing mathematical simulation, explicit type annotations, shape assertions, deterministic RNG, and smoke testing. |
+| `boilerplates` | `boilerplates/python/cli_boilerplate.py` | Gold standard reference script template implementing mathematical simulation, explicit type annotations, shape assertions, deterministic RNG, and smoke testing. |
 | `src/eigenscribe/frontend` | `src/eigenscribe/frontend/the_scriber_experience/plots/theme.py` | TSE visualization theme utilities for Matplotlib, Pyplot, and Seaborn, including high-contrast curves, palette-based heatmaps, and the currently named cosmic theme styles. |
 | `boilerplates` | `boilerplates/css/tse-boilerplate.css` | TSE reference stylesheet implementing the 4-layer taxonomy, Eigenscribe design tokens, wisp-backed page background, glassmorphism components, and responsive layouts. |
+| `assets/images` | `assets/images/logo.png`, `assets/images/favicon.png`, and `assets/images/backgrounds/space.png` | Canonical Eigenscribe PNG assets for shared project and user-interface branding. |
 | `boilerplates` | `boilerplates/notebooks/visuals-boilerplate.ipynb` | Gold standard reference notebook template for scientific visualization, NetworkX graph topologies, dashboards, and design token / colormap palettes. |
 | `.junie/skills` | `.junie/skills/tse-visual-styling/SKILL.md` | Workspace skill for applying The Scriber Experience (TSE) visual system, Eigenscribe tokens, and reusable styling guidance. |
 

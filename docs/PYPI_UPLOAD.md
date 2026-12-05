@@ -22,8 +22,8 @@ For each release, move the completed notes from `[Unreleased]` under the new ver
 From PowerShell at the repository root, run:
 
 ```powershell
-uv sync --extra dev
-uv run pytest tests
+uv sync --extra viz --extra dev
+uv run --extra viz --extra dev pytest tests
 uv build
 ```
 
@@ -31,7 +31,7 @@ Review the built `.whl` and `.tar.gz` files in `dist/`; `uv build` is also run i
 
 ## Optional TestPyPI rehearsal
 
-After the release commit is pushed, open the repository's **Actions → Publish to PyPI → Run workflow**, select that commit's branch, and leave the target as `testpypi`. This manual path publishes only to TestPyPI. Check the workflow result and, if desired, install `scriber-core==2.0.2` from TestPyPI in a disposable environment to verify its `eigenscribe` import and CLI. TestPyPI and production PyPI are separate indexes.
+After the release commit is pushed, open the repository's **Actions → Publish to PyPI → Run workflow**, select that commit's branch, and leave the target as `testpypi`. This manual path publishes only to TestPyPI. Check the workflow result and, if desired, install `scriber-core==3.1.2` from TestPyPI in a disposable environment to verify its `eigenscribe` import and CLI. TestPyPI and production PyPI are separate indexes.
 
 ## Production release steps
 
@@ -44,7 +44,7 @@ After the release commit is pushed, open the repository's **Actions → Publish 
    git add <reviewed-paths>
    git diff --cached --check
    git diff --cached
-   git commit -m "Prepare v2.0.2 release"
+   git commit -m "Prepare v3.1.2 release"
    git push origin main
    ```
 
@@ -53,8 +53,8 @@ After the release commit is pushed, open the repository's **Actions → Publish 
 3. Create and push an annotated tag that exactly matches the version in `pyproject.toml`:
 
    ```powershell
-   git tag -a v2.0.2 -m "Release 2.0.2"
-   git push origin v2.0.2
+   git tag -a v3.1.2 -m "Release 3.1.2"
+   git push origin v3.1.2
    ```
 
 4. The tag starts the workflow. It runs tests on Python 3.10–3.12, checks that the tag matches `pyproject.toml`, builds and smoke-tests the wheel, then publishes to PyPI using OIDC. Watch **GitHub → Actions** until the `Publish to PyPI` job succeeds, then verify the release at <https://pypi.org/project/scriber-core/>.

@@ -520,13 +520,15 @@ For focused updates, follow the file-by-file matrix in [`.junie/AGENTS.md`](../.
 For this repository, publishing uses GitHub Actions Trusted Publishing (OIDC), not a local API token upload. Review [`docs/PYPI_UPLOAD.md`](PYPI_UPLOAD.md) for the beginner-oriented release walkthrough and one-time PyPI/GitHub configuration. The short protocol is:
 
 1. Update the changelog and make `pyproject.toml` version match `src/eigenscribe/__init__.py`; frontend and CLI versions derive from the package version.
-2. Run `uv sync --extra dev`, `uv run pytest tests`, and `uv build`; push the reviewed release commit to the default branch.
-3. Push an annotated tag matching the version, for example `v2.0.0`. The workflow tests, validates the tag/version match, builds and smoke-tests artifacts, then publishes to PyPI.
+2. Run `uv sync --extra viz --extra dev`, `uv run --extra viz --extra dev pytest tests`, and `uv build`; push the reviewed release commit to the default branch.
+3. Push an annotated tag matching the version, for example `v3.1.2`. The workflow tests Python 3.10–3.12, validates the tag/version match, builds and smoke-tests artifacts, then publishes to PyPI.
 4. Manual workflow runs publish to TestPyPI only. Production publication is tag-triggered and PyPI versions cannot be overwritten.
 
 ---
 
 ## 🏷️ 12. CI/CD Automation & Status Badges
+
+The checklist below is general guidance for consumer repositories, not a description of this repository's current workflow. The `scriber-core` workflow status is summarized in the COOP compliance checklist at the end of this guide.
 
 Repositories must implement automated CI pipelines with three core verification stages:
 1. **Testing**: Runs `pytest` across supported Python versions with coverage reporting.
@@ -659,6 +661,6 @@ This repository adheres to the COOP blog post standards:
 - [x] **Changelog**: `CHANGELOG.md` following Keep a Changelog 1.0.0 standard
 - [x] **Testing**: `tests/unit/` and `tests/func/` subdirectories with `conftest.py`
 - [x] **CLI**: Click-based CLI with thin wrapper pattern
-- [x] **Documentation**: Sphinx-ready structure with Diátaxis framework
-- [x] **CI/CD**: Pytest, ruff linting, and coverage reporting
+- [x] **Documentation**: Maintained Markdown guides and reference catalog; Sphinx / Read the Docs is not configured in this repository.
+- [x] **CI/CD**: Tag-triggered GitHub Actions test matrix and built-wheel smoke tests; linting and coverage reporting are not currently in the workflow.
 - [x] **COOP Blog Archives**: Local HTML copies in `docs/COOP_blog/` for offline reference

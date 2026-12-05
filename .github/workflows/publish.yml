@@ -21,7 +21,7 @@
 #
 # ── How to release ──────────────────────────────────────────────────────────────────────────────────
 #   • Production: update pyproject.toml, src/eigenscribe/__init__.py, and CHANGELOG.md; commit and push
-#       the release commit, then push an annotated matching version tag (e.g. v2.0.0).
+#       the release commit, then push an annotated matching version tag (e.g. v3.1.2).
 #       The tag must match pyproject.toml; the tag push runs tests → builds → publishes to PyPI.
 #   • TestPyPI: use "Run workflow" (workflow_dispatch) on the release commit; manual runs only publish there.
 #

@@ -1,13 +1,26 @@
-# 🧿 Scriber Labs: Agent Workspace Index
+<p align="center">
+  <img src="https://raw.githubusercontent.com/The-Scriber-Experience/scriber-core/main/assets/images/logo.png" alt="Eigenscribe logo" width="180">
+</p>
 
-Welcome to the canonical environment index for autonomous development agents. 
-This workspace enforces strict structural layout layering, deterministic mathematical simulation profiling, 
-uncompromising code verification rules, and automated workspace consistency across Scriber 
-Labs projects, installable via PyPI. It serves as a versioned source of truth for design tokens that bootstraps AI agent workspaces with consistent rules 
+# 🧿 Eigenscribe | Scriber Labs Agent Workspace
+
+The canonical workspace baseline for autonomous development across Eigenscribe and Scriber Labs. It provides shared engineering rules, deterministic CLI styling tools, design tokens, visualization themes, and The Scriber Experience (TSE) guidance. Use it as an installable Python package, Git submodule, or repository template.
 
 [![Publish to PyPI](https://github.com/The-Scriber-Experience/scriber-core/actions/workflows/publish.yml/badge.svg)](https://github.com/The-Scriber-Experience/scriber-core/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/scriber-core.svg)](https://pypi.org/project/scriber-core/)
 [![Python versions](https://img.shields.io/pypi/pyversions/scriber-core.svg)](https://pypi.org/project/scriber-core/)
+
+## 🖼️ Canonical Eigenscribe Image Assets
+
+The PNG files in [`assets/images/`](https://github.com/The-Scriber-Experience/scriber-core/tree/main/assets/images) are the canonical Eigenscribe image assets shared across The Scriber Experience and Scriber Labs projects and user interfaces. Reference these source files when building project sites, dashboards, and application interfaces so the brand remains consistent rather than creating duplicate logo or icon files.
+
+| Asset | Intended use |
+| :--- | :--- |
+| [`logo.png`](https://github.com/The-Scriber-Experience/scriber-core/blob/main/assets/images/logo.png) | Primary Eigenscribe mark, also displayed above in this README. |
+| [`favicon.png`](https://github.com/The-Scriber-Experience/scriber-core/blob/main/assets/images/favicon.png) | Compact brand mark for browser tabs and application chrome. |
+| [`backgrounds/space.png`](https://github.com/The-Scriber-Experience/scriber-core/blob/main/assets/images/backgrounds/space.png) | Cosmic background artwork for TSE and Scriber Labs interface surfaces. |
+
+The shared background collection also includes [`backgrounds/wisp.jpg`](https://github.com/The-Scriber-Experience/scriber-core/blob/main/assets/images/backgrounds/wisp.jpg), referenced by the TSE CSS boilerplate.
 
 ## 🧭 System Onboarding Directory
 
@@ -17,6 +30,8 @@ Labs projects, installable via PyPI. It serves as a versioned source of truth fo
 │   ├── PYPI_UPLOAD.md                   # Trusted Publishing and tagged release guide
 │   ├── workspace-setup-guide.md         # Multi-project distribution & setup guide (Submodules / Templates / Packaging)
 │   └── COOP_blog/                      # Reference archive of CERFACS COOP software standards
+├── assets/
+│   └── images/                         # Canonical Eigenscribe logo, icons, and UI backgrounds
 ├── house-rules/
 │   ├── python-rules.md               # Mathematical typography, packaging hygiene & consistency rules
 │   └── css-rules.md                  # Glassmorphic visual layout layering standards
@@ -66,7 +81,7 @@ Labs projects, installable via PyPI. It serves as a versioned source of truth fo
 │   ├── AGENTS.md                     # Canonical agent guidelines & workspace directives
 │   └── skills/
 │       └── tse-visual-styling/       # Workspace skill for The Scriber Experience (TSE) visual system
-├── pyproject.toml                    # PyPI packaging & uv dependency configuration (v3.1.1)
+├── pyproject.toml                    # PyPI packaging & uv dependency configuration (v3.1.2)
 └── README.md                         # Master onboarding index (This file)
 ```
 

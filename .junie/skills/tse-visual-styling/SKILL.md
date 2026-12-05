@@ -89,7 +89,7 @@ Follow the four-layer taxonomy in `house-rules/css-rules.md` and use `boilerplat
     var(--color-bg-cosmic) 60%,
     var(--color-bg-cosmic-void) 100%
   );
-  --background-wisp: url("../../assets/images/wisp.jpg");
+  --background-wisp: url("../../assets/images/backgrounds/wisp.jpg");
   --background-wisp-overlay: linear-gradient(rgba(5, 8, 18, 0.72), rgba(5, 8, 18, 0.84));
   --color-text: #f0f6fc;
   --color-text-accent: #c8f8ff;

@@ -1,3 +1,7 @@
+# Implementation backlog and completion record
+
+> Checked items record completed work and may retain historical paths from that time. Keep open tasks aligned with the current `src/eigenscribe/` package layout.
+
 - [x] Migrate messaging functionality from `the_scriber_experience/cli/` to `/src/cli/` and `/src/frontend/`.
   - [x] Fix circular and casing import errors for clean CLI execution.
   - [x] Create canonical `src/cli/messaging.py` and `src/frontend/messaging.py` with full ANSI 256-color palette, semantic messaging helpers, banner generators, and smoke tests.
@@ -38,7 +42,7 @@
   - [x] Created `tests/conftest.py` for shared pytest fixtures.
   - [x] Verified COOP blog HTML files are properly located in `docs/COOP_blog/`.
 - [x] Create pypi project named `scriber-core`.
-- [ ] Install `scriber-core` as a dependency in `@.junie/AGENTS.md`.
+- [ ] Decide whether `scriber-core` should be installed as an agent dependency; if so, document the install and update process in `.junie/AGENTS.md`.
 - [ ] Diagnose and verify CLI ANSI/TrueColor rendering in Git Bash.
   - [ ] Reproduce with the installed `eigenscribe` command in an interactive Git Bash terminal.
   - [ ] Confirm help, gradients, and color swatches render correctly after any fix.
@@ -48,28 +52,9 @@
   - [ ] Give the panels a glassmorphic effect.
   - [ ] Add a header and footer.
 ---
-- [ ] Create a minimal theme generator `src` folder using best practices and includes a way to...
-  - [ ] Create repo-specific color pallette and gradient generators using `@src/frontend/colors.py` and 
-     `@src/frontend/gradients.py`.
-  - [ ] Add preview functionality to `@src/cli`:
-    - [x] Exhaustive preview of `scriber-core` presets...
-      - [x] Colors defined in `COLOR_PALETTE` as previewable colors.
-          - => Prints gradient squares OR prints table (see @src/cli/colors_table.py) of `COLOR_PALETTE` colors.
-      - [x] Gradients defined in `@src/frontend/gradients.py` as previewable gradients.
-          - => Prints gradient of squares OR prints table of colors (referenced from @src/frontend/colors.py) 
-            corresponding to `GRADIENT_PRESETS` gradient (via `python -m cli gradient` and `python -m cli colors-table`).
-    - [ ] Exhaustive preview og repo-specific theme colors and gradients => prints a table OR prints 'cli bars'
-  - [x] Rename @src/cli/colors.py so it does not get confused with @src/frontend/colors.py. 
-     - **Steps:**
-       - Check @src/cli/colors.py for any functions that could be used in context outside of cli development. If there
-         are any non-cli-specific styling functions, remove them from @src/cli/colors.py and add them to 
-         @src/frontend/colors.py.
-       - Check @src/frontend/colors.py for any functions that are cli-specific. Provide a list of cli-specific functions
-         to user and ask which one should be moved to @src/cli/colors.py.
-       - Rename @src/cli/colors.py based on changes made.
-  - [ ] Remove any redundant files from `src/cli`.
-  - [ ] Create a USERGUIDE.md in @src/cli that describes details on how to use `scriber-core` to create a theme.
-  - [ ] Update @README.md .
+- [ ] Review whether the existing `eigenscribe` color-table, gradient-preview, and theme-export commands cover project-specific workflows; document any concrete gap before adding new CLI functionality.
+- [ ] Audit `src/eigenscribe/cli/` for redundant modules.
+- [ ] Add a CLI usage guide under `docs/` describing palette, gradient, and theme workflows.
 - [ ] Repo-wide consistency check (regarding @docs/workspace-setup-guide.md standards/constraints). Provide a report of
   the good, the bad, and the ugly.
 ---
@@ -77,5 +62,4 @@
   - [ ] Test cactus-style packaging and cli 
     - [ ] Try using `scriber-core` to remove 'code noise' from problem 16 
       jupyter notebook.
-    - [x] Try updating `kuramoto-benchmark-suite` cli so that it implements `scriber-core/src/cli/..` and 
-      @src/frontend/colors.py & @src/frontend/gradients.py personalization functionality
+    - [x] Update the `kuramoto-benchmark-suite` CLI to use the installed `scriber-core` distribution through `eigenscribe.cli`, `eigenscribe.frontend.colors`, and `eigenscribe.frontend.gradients`.

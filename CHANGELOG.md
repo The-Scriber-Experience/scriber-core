@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.2] - 2026-12-05
+
 ### Added
 - Added a `golden_ratio_direction` option to `multi_gradient()` for increasing or decreasing Golden Ratio segment lengths from left to right.
+
+### Changed
+- Moved `ipykernel` out of the base requirements and kept it in the `full` extra for notebook workflows.
+- Updated the README with the Eigenscribe logo and canonical shared image assets for The Scriber Experience and Scriber Labs interfaces.
+- Synchronized release, setup, color-catalog, and repository guidance with the current package layout and release workflow.
+- Bumped the distribution and runtime package versions to `3.1.2`.
 
 ## [3.1.1] - 2026-12-05
 

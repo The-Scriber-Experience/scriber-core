@@ -55,4 +55,4 @@
 - Keep phase commits separate when the release owner requests them, but do not commit autonomously.
 - Treat `src/eigenscribe/__init__.py` as the runtime version source and synchronize `pyproject.toml`.
 - Validate the base install, all-extras tests, and built wheel before release.
-- Push and tag `v2.1.0` only when explicitly requested; the publishing workflow will handle release artifacts.
+- Push and tag the matching release version only when explicitly authorized; the publishing workflow will handle release artifacts.
