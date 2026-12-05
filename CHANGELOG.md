@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-05
+
 ### Changed
+- Bumped the distribution and runtime package versions to `3.1.0`.
 - Made the `full` extra reuse `viz` and add notebook support, avoiding duplicated visualization requirements.
 
 ## [3.0.0] - 2026-12-05
