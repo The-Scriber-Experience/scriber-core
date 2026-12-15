@@ -36,7 +36,7 @@ scriber-core (Canonical Single Source of Truth)
 
 All Python repositories across Eigenscribe Inc. must adhere to the standardized `src/` layout for import parity, test isolation, and deterministic packaging:
 
-> The tree below is a resusable template for consumer repositories, not a claim that every listed service or file is configured in `scriber-core`.
+> The tree below is a reusable template for consumer repositories, not a claim that every listed service or file is configured in `scriber-core`.
 
 ```text
 my-package/
@@ -85,18 +85,17 @@ my-package/
 1. **Case folding**: Convert to lowercase (e.g., `Colors.py` and `colors.py` are duplicates).
 2. **Separator normalization**: Replace hyphens (`-`) with underscores (`_`) (e.g., `tse-colors.py` and `tse_colors.py` are duplicates).
 
-**Standard name exceptions:** The following filenames are exempt from this rule because they are structural convenctions:
+**Standard name exceptions:** The following filenames may recur in distinct directories because they are structural conventions:
 - `__init__.py` - one per package directory is expected and required.
 - `main.py` - one per directory/module level is expected as an entry point.
 
-As long as there is only one `__init__.py` one `main.py` per folder, they are not considered duplicates of each other across the repository.
+These standard filenames are distinct from each other; occurrences in separate package directories are expected.
 
 **Examples of prohibited duplicates:**
-- `src/eigenscribe/cli/messaging.py` and `src/eigenscribe/frontend/messaging.py` - same basename in different directories.
-- `THE_SCRIBER_EXPERIENCE/` and `the_scriber_experience/` - case-only difference.
-- `gold-standard.py` and `gold-standard-boilerplate.py` - one name is a prefixed variant of the other, use a single canonical name.
-- `python-rules.md` and `python-rules_v1.md` - versioned and suffix creates a content duplicate; update the original instead.
-- `tse_colrs.py` alongside `colors.py` in a parent directory - shared stem `colors` creates naming ambiguity.
+- `Color.py` and `color.py` - case-only difference.
+- `tse-colors.py` and `tse_colors.py` - hyphen and underscore normalize to the same name.
+- `python-rules.md` and `python_rules.md` - separator-normalized filename collision.
+- `src/eigenscribe/cli/colors.py` and `src/eigenscribe/frontend/colors.py` - repeated basename, which this repository-wide naming rule disallows.
 
 **How to avoid:**
 - Before creating any new file or directory, scan the entire repository tree for existing names that would match after normalization.
@@ -134,7 +133,7 @@ Research software and scientific packages under active development adhere to the
 
 #### Core Cactus Principles:
 1. **Single Trunk Development (`main`)**:
-   - The `main` branch is the continuous integration backbone. All new development originates from and merges back into`main`.
+   - The `main` branch is the continuous integration backbone. All new development originates from and merges back into `main`.
 2. **Short-Lived Topic / Feature Branches**:
    - Feature additions (`feature/<name>`), bug fixes (`fix/<name>`), and maintenance (`chore/<name>`) occur in short-lived branches.
    - Merges into `main` require passing automated CI pipelines (testing, linting, docs) and human review.
@@ -144,8 +143,8 @@ Research software and scientific packages under active development adhere to the
    - Once validated, tag the release commit with an annotated git tag (`vX.Y.Z`) and publish distribution wheels.
    - Merge the release branch back into `main` to ensure any stabilization commits propagate to trunk.
 4. **Hotfix Workflow**:
-   - If a critical defect is identified in an existing release, create a branch (`hotfix/vX.Y.Z+1`) directly form the corresponding release tag (`vX.Y.Z`).
-   - Apply the minimal fix, update `CHANGELOG.md`, bump the patch version, tag the new release (`vX.Y.Z+1`), and merge the hotfix branch back into `main`.
+   - If a critical defect is identified in an existing release such as `v1.0.0`, create a branch such as `hotfix/v1.0.1` from that release tag.
+   - Apply the minimal fix, update `CHANGELOG.md`, increment the patch component to `1.0.1`, tag the new release `v1.0.1`, and merge the hotfix branch back into `main`.
 5. **Architectural Advantages over GitFlow**:
    - Eliminates the long-lived, divergent `develop` branch that frequently causes merge conflicts.
    - Retains simple branch graphs and transparent provenance for continuous integration and research software reproducibility.
@@ -168,7 +167,7 @@ Maintaining `CHANGELOG.md` is mandatory for all repositories following [Keep a C
 ### 5️⃣ Release Tagging
 Every version bump must be committed and accompanied by an exact annotated git tag:
 ```bash
-git tag -a v1.0.0 -m "Release verison 1.0.0"
+git tag -a v1.0.0 -m "Release version 1.0.0"
 git push origin main --tags
 ```
 
@@ -277,7 +276,7 @@ Any AI-generated markdown documentation files created by autonomous agents must 
 2. **Mandatory AI Disclosure Notice**:
    - Every AI-generated markdown file must begin with a prominent disclosure notice at the top of the file, immediately following the title. Use the standard format:
      ```markdown
-     > ⚠️ **AI-GENERATED CONTENT NOTICE:** This [document type] was drafted with the assistance of AI ([agent name]). It is intended as an [purpose: educational resource, thoeretical overview, reserach exploration, etc.].
+     > ⚠️ **AI-GENERATED CONTENT NOTICE:** This [document type] was drafted with the assistance of AI ([agent name]). It is intended as a [purpose: educational resource, theoretical overview, research exploration, etc.].
      ```
    - The notice should clearly state the AI's role and the intended purpose of the document.
 3. **README Cross-Reference**:
@@ -300,7 +299,7 @@ Any AI-generated markdown documentation files created by autonomous agents must 
    - Centralize shared fixtures and deterministic RNG seeds in `tests/conftest.py`.
 2. **"In Medio Stat Virtus" Coverage Philosophy**:
    - Target **70%+ test coverage** for all core logic and mathematical simulation modules.
-   - Avoid r ushing toward brittle 100% coverage with redundant, heavy functional tests that increase refactoring overhead.
+   - Avoid rushing toward brittle 100% coverage with redundant, heavy functional tests that increase refactoring overhead.
    - Establish a solid foundational layer of unit tests before writing high-level functional tests.
 3. **Execution with Coverage**:
    ```bash
@@ -315,7 +314,7 @@ Any AI-generated markdown documentation files created by autonomous agents must 
    - Enforce strict PEP 8 compliance using `ruff` (or `pylint` with scores $\ge 9.0/10$).
    - Code formatting is automated using standard 4-space indentation and 100-character line lengths.
 2. **Pragmatic Linting Discipline ("In Medio Stat Virtus")**:
-   - Maintain API ergonomics and conceptual story flow; never distort public signatures (e.g., creating unwieldly argument wrappers solely to stay below an arbitrary 5-argument linter threshold).
+   - Maintain API ergonomics and conceptual story flow; never distort public signatures (e.g., creating unwieldy argument wrappers solely to stay below an arbitrary 5-argument linter threshold).
 3. **Root Cause Resolution:**
    - Always resolve issues in the source code rather than masking problems by disabling rules in `.pylintrc` or `ruff.toml`.
 
@@ -333,32 +332,32 @@ Any AI-generated markdown documentation files created by autonomous agents must 
    - **`explanations/`**: Understanding-oriented theoretical background, physics derivations, and architectural notes.
    - **`api/`**: Reference-oriented technical descriptions of classes, functions, and interfaces.
 2. **Single-Sourced Content Reuse**:
-   - Use `myst_parser` to link root files (`README.md`, `CHANGELOG.md`) directly into Sphinx docs vis `readme_link.md` and `changelog_link.md` without duplicating files.
+   - Use `myst_parser` to include root files (`README.md`, `CHANGELOG.md`) in Sphinx docs via `readme_link.md` and `changelog_link.md` without duplicating files.
 3. **External Link & Asset Hygiene**:
-   - Do not use private intranet or local relative image links in `README.md` or documentation that will fail when rendered on PyPI, Read the Docs, or GitHub.
+   - Do not use private intranet links or local image paths that will be inaccessible in the published documentation. Relative links are acceptable when they resolve correctly in each target renderer (PyPI, Read the Docs, or GitHub).
 4. **Git Housekeeping for Docs**:
    - `docs/_build/` and auto-generated API directories (`docs/source/api/_generated/`) must be listed in `.gitignore` and **never committed**.
 5. **Read the Docs Configuration (`.readthedocs.yaml`)**:
    The following file is an illustrative configuration for a separately configured documentation project, not a live `scriber-core` endpoint.
    ```yaml
    version: 2
-   
-      sphinx:
-        configuration: docs/source/conf.py
-   
-      build:
-        os: ubuntu-22.04
-        tools:
-          python: "3.11"
-        apt_packages:
-          - pandoc
-   
-      python:
-        install:
-          - method: pip
-            path: .
-            extra_requirements:
-              - docs
+
+   build:
+     os: ubuntu-22.04
+     tools:
+       python: "3.11"
+     apt_packages:
+       - pandoc
+
+   sphinx:
+     configuration: docs/source/conf.py
+
+   python:
+     install:
+       - method: pip
+         path: .
+         extra_requirements:
+           - docs
    ```
 
 ---
@@ -373,7 +372,7 @@ All repositories and packages in Eigenscribe Inc. projects provide ergonomic, se
    - This ensures full testability, clean library imports, and API reusability in external scripts and Jupyter notebooks without spawning subprocesses.
 2. **Command Grouping & Routing**:
    - Use `@click.group()` as the root coordinator, branching subcommands with `@cli.command()`.
-   - Organize parameters using typed `@click.option()` and positional `@click.argument()` declarations with explicit help strings.6
+   - Organize parameters using typed `@click.option()` and positional `@click.argument()` declarations with explicit help strings.
 3. **Context Passing**
    - Share global runtime configuration (e.g., verbosity levels, deterministic RNG seeds, custom config file paths) across subcommands using `@click.pass_context` and `ctx.obj`.
 4. **Self-Discovery & Universal `--help`**:
@@ -393,8 +392,8 @@ All repositories and packages in Eigenscribe Inc. projects provide ergonomic, se
 
 ### 2️⃣ ADHD High-Contrast Semantic Color Spectrum
 CLI interfaces implement visual cognitive scaffolding to eliminate reading fatigue and accelerate operational command scanning:
-- **`PRIMARY_GRADIENT` (`#00e8ff` → `#008eff` → `#6f78fa` → `#5e17eb`)**: Section headers, category titles, and diagnostic summaries.
-- **`SECONDARY_GRADIENT` (`#00a6ff` → `#7952f5` → `#a855f7` → `#ff28a2`)**: Signature block text banners and decorative framing.
+- **`PRIMARY_GRADIENT` (`GRADIENT_PRESETS["eigenscribe"]`)**: Section headers, category titles, and diagnostic summaries.
+- **`SECONDARY_GRADIENT`**: Branded headers use `GRADIENT_PRESETS["purple_gradient"]` for descriptions; the color table uses `GRADIENT_PRESETS["tse-gradient-1"]` for its subtitle.
 - **Electric Cyan (`#00e8ff`) & Sky Blue (`#14b5ff`)**: Actionable command names and primary interactive focal points.
 - **Pale Lilac (`#d8b4fe`)**: Syntax flags, options, and parameters.
 - **Ice Blue (`#b8f6ff`)**: High-luminance, low-fatigue descriptive text and documentation.
@@ -486,7 +485,7 @@ def validate_input_deck(config: dict[str, Any], schema_path: Path) -> None:
     Raises
     ------
     jsonschema.ValidationError
-    	If configuration violates type, boudnary, or required constraints.
+     If configuration violates type, boundary, or required constraints.
     """
     with open(schema_path, "r", encoding="utf-8") as f:
         schema = json.load(f)
@@ -497,7 +496,7 @@ def validate_input_deck(config: dict[str, Any], schema_path: Path) -> None:
 
 ## 🎨 10. Canonical Hex Color Standard & Design Token Architecture
 
-To ensure strict visual fidelity across CLI TrueColor output, Matplotlib/Seaborn plotting themes, dark-mode Mermaid diagrams, and CSS tokes, `scriber-core` enforces a mandatory repo-wide color standard:
+To ensure strict visual fidelity across CLI TrueColor output, Matplotlib/Seaborn plotting themes, dark-mode Mermaid diagrams, and CSS tokens, `scriber-core` enforces a mandatory repo-wide color standard:
 
 1. **Single Source of Truth (`COLOR_PALETTE`)**:
    - `COLOR_PALETTE` in `src/eigenscribe/frontend/colors.py` owns all authored hex tokens. Gradients, CLI styling, and plotting themes reference these canonical values instead of defining parallel hex dictionaries.
@@ -506,7 +505,7 @@ To ensure strict visual fidelity across CLI TrueColor output, Matplotlib/Seaborn
    - Never define a raw or arbitrary RGB integer triplets across downstream modules without canonical hex reference.
 3. **Deterministic RGB Normalization**:
    - The `hex_to_rgb(hex_code)` utility in `src/eigenscribe/frontend/colors.py` provides deterministic conversion from hex strings to `(R, G, B)` integer tuples for ANSI escape sequence generation (`\033[38;2;R;G;Bm`).
-4. **Cros-Subsystem Alignment**:
+4. **Cross-Subsystem Alignment**:
    - Web / CSS design tokens: mapped directly from hex values to CSS custom properties (`--color-primary: #00e8ff`).
    - Scientific visualization: Matplotlib `rcParams` and Seaborn colormaps use hex strings directly (`axes.prop_cycle: ['#14b5ff', '#9b7dff', '#22f792', '#f78166']`).
    - Dark-mode Mermaid themes: hex codes map directly into diagram directives and node styling classes (`primaryColor: #14b5ff`).
@@ -521,21 +520,21 @@ For this repository, publishing uses GitHub Actions Trusted Publishing (OIDC), n
 
 1. Update the changelog and make `pyproject.toml` version match `src/eigenscribe/__init__.py`; frontend and CLI versions derive from the package version.
 2. Run `uv sync --extra viz --extra dev`, `uv run --extra viz --extra dev pytest tests`, and `uv build`; push the reviewed release commit to the default branch.
-3. Push an annotated tag matching the version for example `v3.1.2`. The worklflow tests Python 3.10-3.12, validates the tag/version match, builds and smoke-tests artifacts, then publishes to PyPi.
+3. Push an annotated tag matching the version, for example `v3.1.2`. The workflow tests Python 3.10–3.12, validates the tag/version match, builds and smoke-tests artifacts, then publishes to PyPI.
 4. Manual workflow runs publish to TestPyPI only. Production publication is tag-triggered and PyPI versions cannot be overwritten.
 
 ---
 
 ## 🏷️ 12. CI/CD Automation & Status Badges
 
-The checklist below is general guidance for consumer repositories, not a description of this repository's current workflow. The `scriber-core` workflow workflow is summarized in the COOP compliance checklist at the end of this guide.
+The checklist below is general guidance for consumer repositories, not a description of this repository's current workflow. The `scriber-core` workflow is summarized in the COOP compliance checklist at the end of this guide.
 
 Repositories must implement automated CI pipelines with three core verification stages:
 1. **Testing**: Runs `pytest` across supported Python versions with coverage reporting.
 2. **Linting**: Runs `ruff check` / formatting verification.
 3. **Documentation**: Verifies Sphinx HTML build (`cd docs && make html`).
 
-Display standard informative badges at the tope of `README.md`:
+Display standard informative badges at the top of `README.md`:
 The Docs badge below is a placeholder and should only be used after the target project has configured hosted documentation.
 ```markdown
 [![Pipeline](https://github.com/eigenscribe/my-package/actions/workflows/ci.yml/badge.svg)](https://github.com/eigenscribe/my-package/actions)
@@ -566,10 +565,10 @@ This project adheres to canonical Eigenscribe Inc. (Scriber Labs and The Scriber
 
 ## 📁 Canonical Workspace References
 Agents must consult the linked rules and templates in `.scriber-core`:
-- **Python Rules:**: `.scriber-core/house-rules/python-rules.md`
+- **Python Rules:** `.scriber-core/house-rules/python-rules.md`
 - **CSS / UI System**: `.scriber-core/house-rules/css-rules.md`
 - **Workspace & Packaging Guide**: `.scriber-core/docs/workspace-setup-guide.md`
-- **Python Numeric Template**: `.scriber-core/boilerplates/python/gold-standard.py`
+- **Python Numeric Template**: `.scriber-core/boilerplates/python/gold-standard-boilerplate.py`
 - **Visualization Bootstrap Template**: `.scriber-core/boilerplates/python/visualization_boilerplate.py`
 - **CSS Design System Template**: `.scriber-core/boilerplates/css/tse-boilerplate.css`
 - **Visuals & Graphs Template**: `.scriber-core/boilerplates/notebooks/visuals-boilerplate.ipynb`
@@ -595,8 +594,7 @@ Agents must consult the linked rules and templates in `.scriber-core`:
 For greenfield projects:
 
 ### 1️⃣ Step 1: Enable Template Repository
-In GitHub / GitLab repository settings for `scriber-core`:
-- Check **"Template repository"** (GitHub) / mark as template.
+On GitHub, enable **"Template repository"** in the `scriber-core` repository settings. On GitLab, use its project-template workflow; the steps differ by platform.
 
 ### 2️⃣ Step 2: Initialize from Template
 1. Create a new repository using `scriber-core` as the template base.
@@ -610,14 +608,14 @@ In GitHub / GitLab repository settings for `scriber-core`:
 When creating or transforming a consumer repository into an installable, distributable Python package:
 
 1. **Establish `src/` layout**: Create `src/my_package/__init__.py` with `__version__` and `__all__`.
-2. **Configure `pyproject.toml`**: Use `hatchling` build-backend and `[tool.uv]` package managment.
-3. **Add Click CLI**: Place command line tools in `src/my_package/cli.py` and map in `[project.scripts]`f.
+2. **Configure `pyproject.toml`**: Use the `hatchling` build backend and set `[tool.uv]` package management options.
+3. **Add Click CLI**: Place command-line tools in `src/my_package/cli.py` and map the entry point in `[project.scripts]`.
 4. **Establish Testing & Docs Scaffolding**: Create `tests/unit/`, `tests/func/`, `tests/conftest.py`, and `docs/source/`.
-5. **Sync & Install**: Run `uv sync --all-extras` or `uv pip install -e .[dev, docs]`.
+5. **Sync & Install**: For this repository, run `uv sync --all-extras` or `uv pip install -e ".[dev,viz]"`; in other projects, use extras declared by their own `pyproject.toml`.
 
 ---
 
-## Workflow 4: PyPI Consumer Step
+## Workflow 4: PyPI Consumer Setup
 
 Use this workflow when a Python project wants to depend on the published `scriber-core` distribution without adding this repository as a Git submodule or copying its source tree. The distribution is named `scriber-core`; Python code imports from `eigenscribe`, and the installed console command is `eigenscribe`.
 
@@ -636,20 +634,15 @@ uv add "scriber-core[viz]"
 uv add "scriber-core[full]"
 ```
 
-For projects using `pip`, install the equivalent requirement (`scriber-core`, `scriber-core[viz]`, or `scriber-core[full]`) using that project's normal dependency workflow, then update and commit its lockfile when applicable. Do not introduce a second environment manager just for this dependency. The `viz` and `full` extras add optional packages; avoid them when the project only needs the score CLI, colors, gradients, or Mermaid helpers.
+For projects using `pip`, install the equivalent requirement (`scriber-core`, `scriber-core[viz]`, or `scriber-core[full]`) using that project's normal dependency workflow, then update and commit its lockfile when applicable. Do not introduce a second environment manager just for this dependency. The `viz` and `full` extras add optional packages; avoid them when the project only needs the core CLI, colors, gradients, or Mermaid helpers.
 
 The import namespace differs from the distribution name. For example, the stable frontend exports include:
 
 ```python
-from eigenscribe.frontend import (
-	COLOR_PALETTE,
-    GRADIENT_PRESETS,
-    hex_to_rgb,
-    multi_gradient
-)
+from eigenscribe.frontend import COLOR_PALETTE, GRADIENT_PRESETS, hex_to_rgb, multi_gradient
 ```
 
-Use the documented public API instead of importing private implementation modules. `COLOR_PALETTE` AND `GRADIENT_PRESETS` are the canonical sources for color tokens and gradient presets; do not make competing dictionaries or hardcoded copies. Visualization integrations require the `viz` extra. The CLI can be invoked as `eigenscribe` after installation.
+Use the documented public API instead of importing private implementation modules. `COLOR_PALETTE` and `GRADIENT_PRESETS` are the canonical sources for color tokens and gradient presets; do not make competing dictionaries or hardcoded copies. Visualization integrations require the `viz` extra. The CLI can be invoked as `eigenscribe` after installation.
 
 Check what is actually installed before relying on a particular API or behavior:
 
@@ -661,25 +654,25 @@ Confirm the feature against the package's README, API documentation, and changel
 
 ### Consumer agent entry point example
 
-Copy and adapt the following into the consuming repository's `.junie/AGENTS.md`. Replace the project-specific placeholder and remove optional guidance that does not apply:
+Copy and adapt the following into the consuming repository's `.junie/AGENTS.md`. Replace the project-specific placeholders and remove optional guidance that does not apply:
 
 ```markdown
 # Agent Guidelines
 
 ## Project context
 - Project: <describe this repository and its domain>
-- Python enviornment and dependency manager: <for example, uv>
+- Python environment and dependency manager: <for example, uv>
 - Follow this repository's existing dependency and lockfile workflow.
 
 ## Using `scriber-core`
-- The installeld distribution is named `scriber-core`; its Python import namespace and CLI command are `eigenscribe`.
+- The installed distribution is named `scriber-core`; its Python import namespace and CLI command are `eigenscribe`.
 - Use documented public APIs, such as `eigenscribe.frontend`, rather than private implementation paths.
-- Import canonical sytling data from `eigenscribe.frontend`, for example:
-  `from eigenscribew.frontend import COLOR_PALETTE,GRADIENT PRESETS`
+- Import canonical styling data from `eigenscribe.frontend`, for example:
+  `from eigenscribe.frontend import COLOR_PALETTE, GRADIENT_PRESETS`
 - Treat `COLOR_PALETTE` and `GRADIENT_PRESETS` as the canonical token and preset sources; do not create competing dictionaries or hardcoded equivalents.
-- Add pm;u tje s,a;;est required extra. Use `viz` for plotting integrations and `full` only when notebook support is also needed; do not add visualization dependencies for core-only use.
-- Before using a feature, check the installed `scriber-core` version and verify teh feature against the current package doumentation and changelog. Do not assume this repository contains the `scriber-core` source tree or its repository-only agent files.
-- Manage `scriber-core` through this project's existing enviornment manager and update its lockfile according to project practice.
+- Add only the smallest required extra. Use `viz` for plotting integrations and `full` only when notebook support is also needed; do not add visualization dependencies for core-only use.
+- Before using a feature, check the installed `scriber-core` version and verify the feature against the current package documentation and changelog. Do not assume this repository contains the `scriber-core` source tree or its repository-only agent files.
+- Manage `scriber-core` through this project's existing environment manager and update its lockfile according to project practice.
 
 ## Upstream references
 - Package and installation details: https://pypi.org/project/scriber-core/
@@ -734,8 +727,8 @@ The repository layout, testing philosophy, versioning discipline, and packaging 
 
 This repository adheres to the COOP blog post standards:
 
-- [x] **Repository Structure**: `sre/` layout with proper package organization
-- [x] **Packaging**: `pyproject.toml` with `hatchline` backend and PEP 621 declarative metadata
+- [x] **Repository Structure**: `src/` layout with proper package organization
+- [x] **Packaging**: `pyproject.toml` with `hatchling` backend and PEP 621 declarative metadata
 - [x] **Versioning**: `__version__` in `src/eigenscribe/__init__.py` with semantic versioning
 - [x] **Changelog**: `CHANGELOG.md` following Keep a Changelog 1.0.0 standard
 - [x] **Testing**: `tests/unit/` and `tests/func/` subdirectories with `conftest.py`
