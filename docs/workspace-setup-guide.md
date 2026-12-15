@@ -14,6 +14,7 @@ scriber-core (Canonical Single Source of Truth)
 │   ├── python-rules.md                 # Mathematical typography, typing, RNG, script flow
 │   └── css-rules.md                    # The Scriber Experience 4-layer design tokens & glassmorphism
 ├── boilerplates/
+│   ├── README-boilerplate.md             # Adaptable project-specific README starter
 │   ├── css/                            # Reference stylesheets (tse-boilerplate.css)
 │   ├── notebooks/                      # Reference visualization notebooks (visuals-boilerplate.ipynb)
 │   └── python/                         # Gold standard script & visualization templates
@@ -600,6 +601,18 @@ On GitHub, enable **"Template repository"** in the `scriber-core` repository set
 1. Create a new repository using `scriber-core` as the template base.
 2. Clone locally and verify directory layout.
 3. The newly generated project retains the canonical structure (`house-rules/`, `boilerplates/`, `.junie/AGENTS.md`).
+
+### README boilerplate: adapt it to the project
+
+Use [`boilerplates/README-boilerplate.md`](../boilerplates/README-boilerplate.md) as a starting point for the consumer repository's root `README.md`. It is a reusable outline, not a required section list or a replacement for project-specific documentation:
+
+- Start with the project's purpose, intended users, status, and a minimal path to a useful result.
+- Tailor the content to the project type: document supported imports for a library, verified commands for a CLI, or methods, inputs, outputs, and reproducibility details for research or benchmark software.
+- Keep only sections that help the intended reader; remove placeholders, comments, and optional sections that do not apply.
+- Verify every install/run command, version, badge, result, citation, license statement, and link against the repository. Do not invent benchmark claims, APIs, or scientific conclusions.
+- Link to detailed guides rather than duplicating extensive documentation, and keep the README focused on the first-time user journey.
+
+The README boilerplate is a file in the `scriber-core` source repository; installing the `scriber-core` PyPI distribution does not install this template or other repository-only materials. A consumer project should copy or reference the template separately and maintain its own README.
 
 ---
 

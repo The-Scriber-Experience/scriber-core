@@ -39,6 +39,7 @@ The shared background collection also includes [`backgrounds/wisp.jpg`](https://
 │   ├── python-rules.md               # Mathematical typography, packaging hygiene & consistency rules
 │   └── css-rules.md                  # Glassmorphic visual layout layering standards
 ├── boilerplates/
+│   ├── README-boilerplate.md            # Adaptable project-specific README starter
 │   ├── css/
 │   │   └── tse-boilerplate.css         # Eigenscribe signature high-contrast layout blueprint
 │   ├── mermaid/
@@ -228,6 +229,7 @@ integrate this workspace into a repository; projects that only need the publishe
 2. **Template Repository (Green-field Projects)**:
    - Enable template mode in repository settings and click **"Use this template"**.
    - Cloned projects inherit the canonical directory structure (`house-rules/`, `boilerplates`, `.junie/AGENTS.md`).
+   - Adapt the [README boilerplate](https://github.com/The-Scriber-Experience/scriber-core/blob/main/boilerplates/README-boilerplate.md) to the project's actual users, workflow, and verified commands; do not copy this package README wholesale.
 
 3. **Installable Python Package Configuration (`src/` Layout)**:
    - To configure consumer projects as installable Python libraries using `uv`:
