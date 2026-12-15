@@ -25,7 +25,9 @@ scriber-core (Canonical Single Source of Truth)
        │
        ├──► [Workflow 2: Template Repo]       ──► Green-field Repositories
        │
-       └──► [Workflow 3: Installable Package] ──► Python Libraries (src/ layout + uv)
+       ├──► [Workflow 3: Installable Package] ──► Python Libraries (src/ layout + uv)
+       │
+       └──► [Workflow 4: PyPI Consumer]       ──► Python Projects Using the Installed Distribution
 ```
 
 ---
@@ -614,6 +616,85 @@ When creating or transforming a consumer repository into an installable, distrib
 3. **Add Click CLI**: Place command line tools in `src/my_package/cli.py` and map in `[project.scripts]`.
 4. **Establish Testing & Docs Scaffolding**: Create `tests/unit/`, `tests/func/`, `tests/conftest.py`, and `docs/source/`.
 5. **Sync & Install**: Run `uv sync --all-extras` or `uv pip install -e .[dev,docs]`.
+
+---
+
+## Workflow 4: PyPI Consumer Setup
+
+Use this workflow when a Python project wants to depend on the published `scriber-core` distribution without adding this repository as a Git submodule or copying its source tree. The distribution is named `scriber-core`; Python code imports from `eigenscribe`, and the installed console command is `eigenscribe`.
+
+### Install with the consuming project's environment manager
+
+Use the package manager and lockfile already adopted by the consuming repository. For projects managed with `uv`, choose only one of these commands, selecting the smallest dependency set that provides the needed features:
+
+```bash
+# Core CLI, palette, gradients, and Mermaid helpers
+uv add scriber-core
+
+# Or, when using plotting / visualization integrations
+uv add "scriber-core[viz]"
+
+# Or, when notebook support (including ipykernel) is also needed
+uv add "scriber-core[full]"
+```
+
+For projects using `pip`, install the equivalent requirement (`scriber-core`, `scriber-core[viz]`, or `scriber-core[full]`) using that project's normal dependency workflow, then update and commit its lockfile when applicable. Do not introduce a second environment manager just for this dependency. The `viz` and `full` extras add optional packages; avoid them when the project only needs the core CLI, colors, gradients, or Mermaid helpers.
+
+The import namespace differs from the distribution name. For example, the stable frontend exports include:
+
+```python
+from eigenscribe.frontend import (
+    COLOR_PALETTE,
+    GRADIENT_PRESETS,
+    hex_to_rgb,
+    multi_gradient,
+)
+```
+
+Use the documented public API instead of importing private implementation modules. `COLOR_PALETTE` and `GRADIENT_PRESETS` are the canonical sources for color tokens and gradient presets; do not make competing dictionaries or hardcoded copies. Visualization integrations require the `viz` extra. The CLI can be invoked as `eigenscribe` after installation.
+
+Check what is actually installed before relying on a particular API or behavior:
+
+```bash
+python -c "from importlib.metadata import version; print(version('scriber-core'))"
+```
+
+Confirm the feature against the package's current README, API documentation, and changelog, especially when supporting a version range. Do not assume the consuming repository contains `scriber-core` source files, `.junie/AGENTS.md`, `house-rules/`, or other repository-only materials: installing the wheel provides the Python package, not this repository's agent guidance. If agents in the consumer repository need shared instructions, commit and maintain that repository's own `.junie/AGENTS.md`.
+
+### Consumer agent entry point example
+
+Copy and adapt the following into the consuming repository's `.junie/AGENTS.md`. Replace the project-specific placeholders and remove optional guidance that does not apply:
+
+```markdown
+# Agent Guidelines
+
+## Project context
+- Project: <describe this repository and its domain>
+- Python environment and dependency manager: <for example, uv>
+- Follow this repository's existing dependency and lockfile workflow.
+
+## Using `scriber-core`
+- The installed distribution is named `scriber-core`; its Python import namespace and CLI command are `eigenscribe`.
+- Use documented public APIs, such as `eigenscribe.frontend`, rather than private implementation paths.
+- Import canonical styling data from `eigenscribe.frontend`, for example:
+  `from eigenscribe.frontend import COLOR_PALETTE, GRADIENT_PRESETS`
+- Treat `COLOR_PALETTE` and `GRADIENT_PRESETS` as the canonical token and preset sources; do not create competing dictionaries or hardcoded equivalents.
+- Add only the smallest required extra. Use `viz` for plotting integrations and `full` only when notebook support is also needed; do not add visualization dependencies for core-only use.
+- Before using a feature, check the installed `scriber-core` version and verify the feature against the current package documentation and changelog. Do not assume this repository contains the `scriber-core` source tree or its repository-only agent files.
+- Manage `scriber-core` through this project's existing environment manager and update its lockfile according to project practice.
+
+## Upstream references
+- Package and installation details: https://pypi.org/project/scriber-core/
+- Current usage, public imports, and extras: https://github.com/The-Scriber-Experience/scriber-core/blob/main/README.md
+- Workspace and PyPI consumer workflow: https://github.com/The-Scriber-Experience/scriber-core/blob/main/docs/workspace-setup-guide.md#workflow-4-pypi-consumer-setup
+- Palette and gradient catalog: https://github.com/The-Scriber-Experience/scriber-core/blob/main/docs/colors-and-gradients.md
+- Release history: https://github.com/The-Scriber-Experience/scriber-core/blob/main/CHANGELOG.md
+
+## Project-specific instructions
+- <Add this repository's architecture, testing, security, and domain-specific rules.>
+```
+
+This example is consumer-owned guidance; publishing or installing `scriber-core` does not automatically install it into another repository.
 
 ---
 

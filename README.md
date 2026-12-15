@@ -207,7 +207,7 @@ uv run eigenscribe mermaid --sample
 
 ### 🚀 Automated PyPI Release & Consumption
 
-Releases are published automatically by the [`.github/workflows/publish.yml`](https://github.com/The-Scriber-Experience/scriber-core/blob/main/.github/workflows/publish.yml) GitHub Actions workflow, which tests (Python 3.10–3.12), builds with `uv build`, and uploads to PyPI via **Trusted Publishing (OIDC — no stored tokens)** whenever a `vX.Y.Z` SemVer tag is pushed. Manual `workflow_dispatch` runs can also target TestPyPI. See the [workspace setup guide](https://github.com/The-Scriber-Experience/scriber-core/blob/main/docs/workspace-setup-guide.md) (Section 11) for the release protocol and the one-time PyPI Trusted Publisher setup.
+Releases are published automatically by the [`.github/workflows/publish.yml`](https://github.com/The-Scriber-Experience/scriber-core/blob/main/.github/workflows/publish.yml) GitHub Actions workflow, which tests (Python 3.10–3.12), builds with `uv build`, and uploads to PyPI via **Trusted Publishing (OIDC — no stored tokens)** whenever a `vX.Y.Z` SemVer tag is pushed. Manual `workflow_dispatch` runs can also target TestPyPI. See the [workspace setup guide](https://github.com/The-Scriber-Experience/scriber-core/blob/main/docs/workspace-setup-guide.md) (Section 11) for the release protocol and the one-time PyPI Trusted Publisher setup. For an existing Python project that wants to install and use the published package, follow the [PyPI consumer workflow](https://github.com/The-Scriber-Experience/scriber-core/blob/main/docs/workspace-setup-guide.md#workflow-4-pypi-consumer-setup), which includes a copyable consumer `.junie/AGENTS.md` example.
 
 Once published, bootstrap any other project with the shared workspace, CLI, and styling tokens:
 
